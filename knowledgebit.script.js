@@ -182,3 +182,76 @@ function typewriterForAi(text, responseArea, onComplete) {
 }
 
 
+// ========================
+// 8️⃣ Video Animation + Logo Fade-in
+function startAnimations() {
+    const videoContainer = document.getElementById("video-container");
+    const video = document.getElementById("intro-video");
+    const tapToEnter = document.getElementById("tap-to-enter");
+    
+    const elementsToFadeIn = [
+        document.getElementById("logo"),
+        document.getElementById("since-text"),
+        document.getElementById("since-logo-text"),
+        document.getElementById("footer-text"),
+        document.getElementById("live-clock"),
+        document.getElementById("menu-button")
+    ];
+
+    let animationHasRun = false;
+
+    const runExitAnimation = () => {
+        if (animationHasRun) return;
+        animationHasRun = true;
+        sessionStorage.setItem('introPlayed', 'true');
+
+        if (videoContainer) {
+            videoContainer.style.transition = "opacity 2s ease";
+            videoContainer.style.opacity = "0";
+        }
+        
+        elementsToFadeIn.forEach(el => {
+            if (el) el.style.opacity = "1";
+        });
+
+        setTimeout(() => {
+            if (videoContainer) videoContainer.style.display = "none";
+            const mainContent = document.getElementById("main-content-container");
+            if (mainContent) mainContent.style.opacity = "1";
+        }, 2000);
+    };
+
+    function skipIntro() {
+        if (videoContainer) videoContainer.style.display = "none";
+        elementsToFadeIn.forEach(el => {
+            if (el) el.style.opacity = "1";
+        });
+        const mainContent = document.getElementById("main-content-container");
+        if (mainContent) mainContent.style.opacity = "1";
+    }
+
+    if (sessionStorage.getItem('introPlayed') === 'true') {
+        skipIntro();
+        return;
+    }
+
+    if (video) {
+        video.addEventListener('ended', runExitAnimation);
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(error => {
+                console.error("Autoplay was prevented:", error);
+                if (video) video.style.display = 'none';
+                if (tapToEnter) {
+                    tapToEnter.style.visibility = 'visible';
+                    tapToEnter.style.opacity = '1';
+                }
+                if (videoContainer) videoContainer.addEventListener('click', runExitAnimation);
+            });
+        }
+    }
+
+    setTimeout(runExitAnimation, 7000);
+}
+
+
