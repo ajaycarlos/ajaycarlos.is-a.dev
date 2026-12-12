@@ -1620,3 +1620,59 @@ body[data-mode="standard"] .site-header {
   }
 }
 
+@media (max-width: 640px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .footer-left {
+    justify-self: center;
+    align-items: center;
+  }
+
+  .footer-right {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .mode-pill-btn {
+    padding: 6px 11px;
+    font-size: 0.74rem;
+  }
+
+  .nav-link {
+    font-size: 0.8rem;
+  }
+
+  .cloud-banner {
+    width: 300px;
+    padding: 22px 24px 20px;
+  }
+
+  .cloud-banner--welcome {
+    width: 300px;
+  }
+
+  .cloud-banner-svg {
+    inset: -20px -22px -18px -22px;
+    width: calc(100% + 44px);
+    height: calc(100% + 38px);
+  }
+
+  .sign-title {
+    font-size: 1.38rem;
+  }
+
+  .whats-next-section {
+    padding: 44px 0 52px;
+  }
+
+  .whats-next-divider {
+    margin-bottom: 40px;
+  }
+}
+
