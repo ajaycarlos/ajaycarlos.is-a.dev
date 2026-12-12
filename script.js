@@ -324,3 +324,42 @@ const PROJECTS = [
     },
     ...PROJECTS.map((project) => ({ ...project, isProject: true }))
   ];
+
+  // =========================================================================
+  // Flight Depth & Cloud-Banner Spacing (long airy legs between stops)
+  // =========================================================================
+  const totalStops = FLIGHT_STOPS.length;
+  const FIRST_STOP_Z = 2.0; // Extended runway for smooth TPP -> FPP transition before Stop 1
+  const STOP_SPACING = 4.9; // Wide wind-gliding gaps requiring meaningful scroll between stops
+  const BANNER_VIEW_DZ = 0.38; // Sweet spot distance where cloud-banner is full readable scale
+  const FOCAL_DIST = 0.34;
+  const END_BANNER_Z = FIRST_STOP_Z + totalStops * STOP_SPACING - 0.55;
+  const MAX_CAM_Z = END_BANNER_Z - 0.44;
+
+  const stopTargetCamZs = FLIGHT_STOPS.map((_, i) => FIRST_STOP_Z + i * STOP_SPACING - BANNER_VIEW_DZ);
+
+  // Camera, Glider Physics & Stop-and-Scroll Gate State
+  let activeMode = 'standard'; // Default to Standard view on load ('standard' | 'experience')
+  let cameraZ = 0;
+  let targetZ = 0;
+  let lastCameraZ = 0;
+  let gliderRoll = 0;
+  let gliderPitch = 0;
+  let gliderYaw = 0;
+  let smoothVelocity = 0;
+  let idleTime = 0;
+  let hasScrolledOnce = false;
+  let lastFrameTime = performance.now();
+  let viewWidth = window.innerWidth;
+  let viewHeight = window.innerHeight;
+  let lastTriggerEl = null;
+
+  // Stop-and-Scroll Lock State (prevents flying past banners on continuous scroll)
+  let lockedStopIndex = -1;
+  let lockTimestamp = 0;
+  let lastWheelTime = 0;
+  let lastWheelDir = 0;
+  let prevWheelAbs = 0;
+  let lastClearedStopIndex = -1;
+  let isTouching = false;
+  let touchCanUnlock = true;
