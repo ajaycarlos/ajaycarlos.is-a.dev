@@ -183,3 +183,46 @@ body[data-mode="standard"] .site-header {
   text-shadow: 2px 2px 0 #000;
 }
 
+/* Center Pill Toggle: ( Experience | Standard ) */
+.mode-pill {
+  justify-self: center;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(17, 17, 17, 0.94);
+  border: 2px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #000000;
+}
+
+.mode-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.mode-pill-btn:hover {
+  color: var(--ink);
+}
+
+.mode-pill-btn.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.mode-pill-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
