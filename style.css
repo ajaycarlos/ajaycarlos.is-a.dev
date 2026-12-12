@@ -334,3 +334,45 @@ body[data-mode="standard"] .site-header {
   isolation: isolate;
 }
 
+/* Hand-drawn cloud silhouette SVG behind banner text */
+.cloud-banner-svg {
+  position: absolute;
+  inset: -26px -34px -24px -34px;
+  width: calc(100% + 68px);
+  height: calc(100% + 50px);
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.78));
+}
+
+.cloud-banner-fill {
+  fill: #0d0d0d;
+  stroke: var(--border-strong);
+  stroke-width: 2.3;
+  stroke-linejoin: round;
+  transition: stroke 220ms ease;
+}
+
+.cloud-banner-sketch {
+  fill: none;
+  stroke: rgba(245, 245, 245, 0.24);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.cloud-banner-wisp {
+  fill: none;
+  stroke: rgba(245, 245, 245, 0.44);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.cloud-banner-anchor.is-active-stop .cloud-banner-fill {
+  stroke: var(--ink);
+}
+
+.cloud-banner-anchor.is-active-stop .cloud-banner-wisp {
+  stroke: rgba(245, 245, 245, 0.78);
+}
+
