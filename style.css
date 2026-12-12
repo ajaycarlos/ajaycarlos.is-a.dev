@@ -1134,3 +1134,50 @@ body[data-mode="standard"] .site-header {
   color: var(--ink-soft);
 }
 
+.std-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.card-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+
+.card-link-btn:hover {
+  background: var(--accent-deep);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.card-link-btn--details {
+  border-color: var(--border);
+  color: var(--ink-soft);
+}
+
+.card-link-btn--details:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  display: block;
+}
+
