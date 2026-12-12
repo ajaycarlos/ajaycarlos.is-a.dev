@@ -1972,3 +1972,76 @@ const PROJECTS = [
       { passive: false }
     );
 
+    // Touch Swipe / Drag along the flight path (respects stop-and-scroll gate)
+    let touchLastY = 0;
+    let touchLastX = 0;
+    let touchVelocity = 0;
+
+    experienceView.addEventListener(
+      'touchstart',
+      (e) => {
+        if (activeMode !== 'experience' || e.touches.length !== 1) return;
+        isTouching = true;
+        touchLastY = e.touches[0].clientY;
+        touchLastX = e.touches[0].clientX;
+        touchVelocity = 0;
+        touchCanUnlock = true;
+      },
+      { passive: true }
+    );
+
+    experienceView.addEventListener(
+      'touchmove',
+      (e) => {
+        if (activeMode !== 'experience' || e.touches.length !== 1 || (modal && !modal.hidden)) return;
+        const dy = touchLastY - e.touches[0].clientY;
+        const dx = touchLastX - e.touches[0].clientX;
+        touchLastY = e.touches[0].clientY;
+        touchLastX = e.touches[0].clientX;
+
+        const move = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+        if (Math.abs(move) < 1) return;
+        hasScrolledOnce = true;
+
+        if (lockedStopIndex !== -1) {
+          if (!touchCanUnlock) return;
+          lastClearedStopIndex = lockedStopIndex;
+          lockedStopIndex = -1;
+        }
+
+        const step = move * 0.0068;
+        const dir = step > 0 ? 1 : -1;
+        touchVelocity = step;
+
+        const hitStop = advanceFlightWithStopGate(step, dir);
+        if (hitStop !== -1) {
+          lockedStopIndex = hitStop;
+          lockTimestamp = performance.now();
+          lastClearedStopIndex = -1;
+          touchCanUnlock = false;
+          touchVelocity = 0;
+        }
+      },
+      { passive: true }
+    );
+
+    experienceView.addEventListener(
+      'touchend',
+      () => {
+        isTouching = false;
+        if (activeMode !== 'experience') return;
+        if (lockedStopIndex === -1 && touchCanUnlock && Math.abs(touchVelocity) > 0.002) {
+          const flick = touchVelocity * 6;
+          const dir = flick > 0 ? 1 : -1;
+          const hitStop = advanceFlightWithStopGate(flick, dir);
+          if (hitStop !== -1) {
+            lockedStopIndex = hitStop;
+            lockTimestamp = performance.now();
+            lastClearedStopIndex = -1;
+          }
+        }
+        touchVelocity = 0;
+      },
+      { passive: true }
+    );
+  }
