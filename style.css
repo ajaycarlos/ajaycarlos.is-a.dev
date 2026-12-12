@@ -1676,3 +1676,13 @@ body[data-mode="standard"] .site-header {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-prompt-chevron,
+  .cloud-banner-float {
+    animation: none;
+  }
+}
