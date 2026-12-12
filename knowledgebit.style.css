@@ -284,3 +284,52 @@ body:not(.light-theme) .icon-sun { opacity: 0; transform: scale(0); }
   transition: opacity 2s ease;
 }
 
+#main-content-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* opacity: 0; // Intro-only hidden state disabled */
+  opacity: 1;
+  transition: opacity 1s ease 1s;
+}
+
+#knowledge-box {
+  position: relative;
+  max-width: 700px;
+  min-height: 80px;
+  padding: 20px 30px;
+  border-radius: 20px;
+  background-color: var(--box-bg-color);
+  color: var(--text-color);
+  font-size: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  cursor: pointer;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+#knowledge-bit-text {
+  font-family: 'Mojangles', sans-serif;
+  text-transform: uppercase;
+}
+
+#knowledge-explanation {
+  margin-top: 15px;
+  font-size: 14px;
+  color: var(--text-tertiary-color);
+  line-height: 1.4;
+  font-family: 'Fedorka', sans-serif;
+  text-transform: none;
+}
+
+.typing::after {
+  content: '▋';
+  margin-left: 3px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { opacity: 0; }
+  50% { opacity: 1; }
+}
+
