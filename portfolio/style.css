@@ -476,29 +476,14 @@ h3 {
 
 /* Specific Brand Glows */
 
-/* GitHub: White Glow */
-.social-btn.github:hover {
-    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.1);
-    background: #24292e;
-}
-
-/* X (Twitter): Black/Grey Glow */
-.social-btn.twitter:hover {
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
-    background: #000;
-}
-
-/* LinkedIn: Blue Glow */
-.social-btn.linkedin:hover {
-    box-shadow: 0 8px 16px rgba(0, 119, 181, 0.25);
-    background: #0077b5;
-}
-
-/* Instagram: Gradient Background */
+.social-btn.github:hover,
+.social-btn.twitter:hover,
+.social-btn.linkedin:hover,
 .social-btn.instagram:hover {
-    box-shadow: 0 8px 16px rgba(193, 53, 132, 0.25);
-    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    border-color: transparent;
+    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.12);
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
 }
 /* --- HERO RENOVATION (Typewriter Edition) --- */
 
@@ -528,7 +513,7 @@ h3 {
     font-weight: 800;
     letter-spacing: -1px;
     margin: 10px 0;
-    text-shadow: 0 0 20px rgba(76, 217, 100, 0.3)
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.22)
 }
 
 /* 3. Typewriter Text Styling */
@@ -540,7 +525,7 @@ h3 {
 }
 
 .typewriter-text {
-    color: var(--accent); /* Makes the typing text yellow */
+    color: var(--accent);
     font-weight: 600;
 }
 
@@ -565,7 +550,7 @@ h3 {
 }
 .hero .cta-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.22);
 }
 /* --- BRUTALIST INDEX DESIGN (Professional Edition) --- */
 
