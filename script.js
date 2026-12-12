@@ -2073,3 +2073,25 @@ const PROJECTS = [
     if (activeMode === 'standard') setActiveNav(activeNavSection);
   });
 
+  function applyHashRoute() {
+    const hash = window.location.hash.replace('#', '').toLowerCase();
+    if (hash === 'experience') {
+      setMode('experience', { skipHash: true });
+    } else if (hash === 'projects' || hash === 'about' || hash === 'contact') {
+      setMode('standard', { scrollTo: hash, skipHash: true });
+    } else {
+      setMode('standard', { skipHash: true });
+    }
+  }
+
+  window.addEventListener('hashchange', applyHashRoute);
+
+  // Initialize
+  resizeCanvas();
+  buildCloudBanners();
+  buildStopPill();
+  renderStandardProjects();
+  applyHashRoute();
+  syncNavToScroll();
+  requestAnimationFrame(tick);
+})();
