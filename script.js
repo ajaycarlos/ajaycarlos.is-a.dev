@@ -1593,3 +1593,109 @@ const PROJECTS = [
 
     requestAnimationFrame(tick);
   }
+
+  // =========================================================================
+  // Standard View & Project Modal Rendering (from same PROJECTS array)
+  // =========================================================================
+  function createLinkElement(linkCfg, className, options = {}) {
+    const a = document.createElement('a');
+    a.className = className;
+    a.href = linkCfg.href;
+
+    const iconEl = createIconSvg(linkCfg.icon);
+    if (iconEl) a.appendChild(iconEl);
+
+    if (options.iconOnly) {
+      a.setAttribute('aria-label', linkCfg.label);
+      a.title = linkCfg.label;
+    } else {
+      const textSpan = document.createElement('span');
+      textSpan.textContent = linkCfg.label;
+      a.appendChild(textSpan);
+    }
+
+    if (linkCfg.external) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    if (linkCfg.jumpToSection) {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeProjectModal();
+        setMode('standard', { scrollTo: linkCfg.jumpToSection });
+      });
+    }
+    return a;
+  }
+
+  function renderStandardProjects() {
+    if (!standardProjectList) return;
+    standardProjectList.innerHTML = '';
+
+    PROJECTS.forEach((project, idx) => {
+      const visualSideClass = idx % 2 === 0 ? 'is-visual-right' : 'is-visual-left';
+      const row = document.createElement('article');
+      row.className = `project-row-item ${visualSideClass}`;
+      row.dataset.project = project.id;
+
+      const infoCol = document.createElement('div');
+      infoCol.className = 'project-row-info';
+
+      const title = document.createElement('h3');
+      title.className = 'project-row-title';
+      if (project.displayTitleHtml) {
+        title.innerHTML = project.displayTitleHtml;
+      } else {
+        title.textContent = project.title;
+      }
+
+      const meta = document.createElement('p');
+      meta.className = 'project-row-meta';
+      meta.textContent = project.subtitle ? `${project.kind} · ${project.subtitle}` : project.kind;
+
+      const desc = document.createElement('p');
+      desc.className = 'project-row-desc';
+      desc.textContent = project.summary;
+
+      const actions = document.createElement('div');
+      actions.className = 'project-row-actions';
+      (project.links || []).forEach((linkCfg) => {
+        actions.appendChild(createLinkElement(linkCfg, 'project-action-btn'));
+      });
+
+      infoCol.append(title, meta, desc, actions);
+      row.appendChild(infoCol);
+
+      const visualSrc = project.visual || project.logo;
+      if (visualSrc) {
+        const primaryLink = project.links && project.links[0];
+        const visualTag = primaryLink ? 'a' : 'div';
+        const visualWrap = document.createElement(visualTag);
+        const typeClass = project.visualType === 'screenshot' ? 'project-row-visual--screenshot' : 'project-row-visual--logo';
+        visualWrap.className = `project-row-visual ${typeClass}`;
+
+        if (primaryLink) {
+          visualWrap.href = primaryLink.href;
+          visualWrap.setAttribute('aria-label', `${project.title} — ${primaryLink.label}`);
+          if (primaryLink.external) {
+            visualWrap.target = '_blank';
+            visualWrap.rel = 'noopener noreferrer';
+          }
+        }
+
+        const img = document.createElement('img');
+        img.className = 'project-visual-img';
+        img.src = visualSrc;
+        img.alt = `${project.title} ${project.visualType === 'screenshot' ? 'screenshot' : 'logo'}`;
+        img.loading = 'lazy';
+        img.addEventListener('error', () => {
+          visualWrap.remove();
+        });
+
+        visualWrap.appendChild(img);
+        row.appendChild(visualWrap);
+      }
+
+      standardProjectList.appendChild(row);
+    });
+  }
