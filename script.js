@@ -488,3 +488,204 @@ const PROJECTS = [
     crimson: idx % 9 === 0
   }));
 
+  // =========================================================================
+  // Canvas Sky, Distant Mountain Ridges, Ground Contours & Wind Currents
+  // =========================================================================
+  function depthAlpha(dz, maxDist = 5.6) {
+    if (dz > maxDist - 1.1) return Math.max(0, (maxDist - dz) / 1.1) * 0.55;
+    if (dz > 2.0) return 0.55 + ((maxDist - 1.1 - dz) / (maxDist - 3.1)) * 0.45;
+    if (dz < 0.18) return Math.max(0, (dz - 0.06) / 0.12);
+    return 1;
+  }
+
+  function sharpMountainHeight(wx, freq1, freq2, amp1, amp2) {
+    // Triangle-wave faceted ridge profile for crisp alpine peaks
+    const t1 = 1 - Math.abs(((wx * freq1) % 2 + 2) % 2 - 1);
+    const t2 = 1 - Math.abs(((wx * freq2 + 0.65) % 2 + 2) % 2 - 1);
+    return t1 * amp1 + t2 * amp2;
+  }
+
+  function drawSkyAndMountains(horizonY, camXOffset, rollRad, pitchRad, nowSec) {
+    // Pure black-charcoal dark-mode sky
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, viewHeight);
+    skyGrad.addColorStop(0, '#040404');
+    skyGrad.addColorStop(0.36, '#0b0b0b');
+    skyGrad.addColorStop(0.62, '#090909');
+    skyGrad.addColorStop(1, '#060606');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, viewWidth, viewHeight);
+
+    ctx.save();
+    // Apply horizon tilt/roll and pitch centered on viewport
+    const cx = viewWidth * 0.5;
+    const cy = horizonY;
+    ctx.translate(cx, cy + pitchRad * viewHeight * 0.30);
+    ctx.rotate(rollRad);
+    ctx.translate(-cx, -cy);
+
+    // Subtle atmospheric horizon glow behind mountain silhouettes
+    const horizonMist = ctx.createLinearGradient(0, horizonY - 90, 0, horizonY + 55);
+    horizonMist.addColorStop(0, 'rgba(245, 245, 245, 0)');
+    horizonMist.addColorStop(0.55, 'rgba(245, 245, 245, 0.045)');
+    horizonMist.addColorStop(1, 'rgba(8, 8, 8, 0)');
+    ctx.fillStyle = horizonMist;
+    ctx.fillRect(-160, horizonY - 90, viewWidth + 320, 145);
+
+    // Subtle stars in upper night sky
+    STARS.forEach((s) => {
+      const twinkle = 0.7 + 0.3 * Math.sin(nowSec * 1.4 + s.phase);
+      ctx.fillStyle = `rgba(245, 245, 245, ${(s.alpha * twinkle).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(s.nx * viewWidth, s.ny * viewHeight, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Sketchy hand-drawn ink Moon / Sun disc in upper right sky
+    const sunX = viewWidth * 0.78 - camXOffset * 26;
+    const sunY = viewHeight * 0.15;
+    const sunR = Math.min(24, Math.max(15, viewWidth * 0.023));
+
+    const sunGlow = ctx.createRadialGradient(sunX, sunY, sunR * 0.35, sunX, sunY, sunR * 2.8);
+    sunGlow.addColorStop(0, 'rgba(245, 245, 245, 0.12)');
+    sunGlow.addColorStop(0.5, 'rgba(245, 245, 245, 0.04)');
+    sunGlow.addColorStop(1, 'rgba(245, 245, 245, 0)');
+    ctx.fillStyle = sunGlow;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR * 2.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = '#f5f5f5';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 1.9;
+    ctx.beginPath();
+    ctx.ellipse(sunX, sunY, sunR, sunR * 0.96, 0.14, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(245, 245, 245, 0.45)';
+    ctx.lineWidth = 1.05;
+    ctx.beginPath();
+    ctx.ellipse(sunX + 1.1, sunY - 0.7, sunR * 1.04, sunR * 0.98, -0.2, 0.4, Math.PI * 1.75);
+    ctx.stroke();
+
+    const rayAngles = [0.12, 0.75, 1.38, 2.05, 2.7, 3.35, 4.0, 4.65, 5.28, 5.88];
+    rayAngles.forEach((a, idx) => {
+      const inner = sunR + 6 + (idx % 2) * 2;
+      const outer = sunR + 12 + (idx % 3) * 3.5;
+      ctx.strokeStyle = idx % 2 === 0 ? 'rgba(245, 245, 245, 0.72)' : 'rgba(245, 245, 245, 0.42)';
+      ctx.lineWidth = idx % 2 === 0 ? 1.4 : 1.05;
+      ctx.beginPath();
+      ctx.moveTo(sunX + Math.cos(a) * inner, sunY + Math.sin(a) * inner);
+      ctx.lineTo(sunX + Math.cos(a + 0.03) * outer, sunY + Math.sin(a + 0.03) * outer);
+      ctx.stroke();
+    });
+
+    // Distant drifting horizon ink clouds
+    HORIZON_CLOUDS.forEach((c) => {
+      const drift = (nowSec * c.speed) % 1.35;
+      const clx = (((c.nx + drift) % 1.35) - 0.17) * viewWidth - camXOffset * 40;
+      const cly = c.ny * viewHeight;
+      const sc = c.scale * Math.min(1.05, viewWidth / 980);
+
+      ctx.save();
+      ctx.translate(clx, cly);
+      ctx.scale(sc, sc);
+      ctx.fillStyle = 'rgba(8, 8, 8, 0.45)';
+      ctx.strokeStyle = 'rgba(245, 245, 245, 0.42)';
+      ctx.lineWidth = 1.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-76, 16);
+      ctx.bezierCurveTo(-90, 2, -74, -14, -50, -10);
+      ctx.bezierCurveTo(-38, -32, -4, -34, 12, -15);
+      ctx.bezierCurveTo(32, -23, 60, -11, 52, 4);
+      ctx.bezierCurveTo(76, 6, 92, 13, 108, 16);
+      ctx.bezierCurveTo(44, 20, -22, 22, -76, 16);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Layered Sharper Alpine Mountain Ridges (V-shaped valley opening in the center)
+    const ridgeShift = -camXOffset * 135;
+    const span = viewWidth + 300;
+
+    // Layer 1: Far serrated alpine spires
+    ctx.fillStyle = '#090909';
+    ctx.strokeStyle = 'rgba(245, 245, 245, 0.30)';
+    ctx.lineWidth = 1.15;
+    ctx.lineJoin = 'miter';
+    ctx.beginPath();
+    ctx.moveTo(-150, horizonY + 80);
+    for (let x = -150; x <= span; x += 22) {
+      const wx = x - ridgeShift * 0.45;
+      const centerRatio = Math.abs((x - viewWidth * 0.5) / (viewWidth * 0.56));
+      const valleyDip = 0.36 + Math.min(1.22, centerRatio * 0.92);
+      const peak = (sharpMountainHeight(wx, 0.0046, 0.0118, 52, 24) + 12) * valleyDip;
+      ctx.lineTo(x, horizonY - peak);
+    }
+    ctx.lineTo(span, horizonY + 80);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Layer 2: Mid-distance sharp crags with atmospheric separation
+    ctx.fillStyle = '#070707';
+    ctx.strokeStyle = 'rgba(245, 245, 245, 0.52)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-150, horizonY + 80);
+    for (let x = -150; x <= span; x += 20) {
+      const wx = x - ridgeShift * 0.75 + 140;
+      const centerRatio = Math.abs((x - viewWidth * 0.5) / (viewWidth * 0.54));
+      const valleyDip = 0.26 + Math.min(1.28, Math.pow(centerRatio, 1.12));
+      const peak = (sharpMountainHeight(wx, 0.0058, 0.0145, 42, 18) + 8) * valleyDip;
+      ctx.lineTo(x, horizonY + 2 - peak);
+    }
+    ctx.lineTo(span, horizonY + 80);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Layer 3: Foreground canyon ridge silhouettes
+    ctx.fillStyle = '#060606';
+    ctx.strokeStyle = 'rgba(245, 245, 245, 0.78)';
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.moveTo(-150, horizonY + 90);
+    for (let x = -150; x <= span; x += 24) {
+      const wx = x - ridgeShift;
+      const centerRatio = Math.abs((x - viewWidth * 0.5) / (viewWidth * 0.50));
+      const valleyPass = 0.16 + Math.min(1.36, Math.pow(centerRatio, 1.24));
+      const ridge = (sharpMountainHeight(wx, 0.0066, 0.016, 32, 14) + 6) * valleyPass;
+      ctx.lineTo(x, horizonY + 4 - ridge);
+    }
+    ctx.lineTo(span, horizonY + 90);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Crisp alpine ridge facet lines on foreground slopes
+    ctx.strokeStyle = 'rgba(245, 245, 245, 0.22)';
+    ctx.lineWidth = 1.0;
+    for (let x = 18; x < viewWidth - 18; x += 48) {
+      const wx = x - ridgeShift;
+      const centerRatio = Math.abs((x - viewWidth * 0.5) / (viewWidth * 0.50));
+      if (centerRatio < 0.26) continue;
+      const valleyPass = 0.16 + Math.min(1.36, Math.pow(centerRatio, 1.24));
+      const yTop = horizonY + 4 - (sharpMountainHeight(wx, 0.0066, 0.016, 32, 14) + 6) * valleyPass;
+      ctx.beginPath();
+      ctx.moveTo(x, yTop + 3);
+      ctx.lineTo(x + (x < viewWidth * 0.5 ? 16 : -16), yTop + 22);
+      ctx.stroke();
+    }
+
+    // Horizon valley haze line
+    ctx.strokeStyle = 'rgba(245, 245, 245, 0.34)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(-150, horizonY + 4);
+    ctx.lineTo(span, horizonY + 4);
+    ctx.stroke();
+
+    ctx.restore();
+  }
