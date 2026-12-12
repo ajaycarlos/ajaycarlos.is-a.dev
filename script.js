@@ -756,3 +756,98 @@ const PROJECTS = [
 
     ctx.restore();
   }
+
+  function drawWindCurrentsAndClouds(camRoll, camPitch, nowSec) {
+    ctx.save();
+    ctx.lineCap = 'round';
+
+    // 1. Sweeping 3D Updraft / Wind Ribbons curving gracefully through the sky
+    WIND_RIBBONS.forEach((ribbon) => {
+      const dzStart = ribbon.zStart - cameraZ;
+      const dzEnd = ribbon.zStart + ribbon.length - cameraZ;
+      if (dzEnd < 0.12 || dzStart > 5.8) return;
+
+      const segs = 20;
+      const pts = [];
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs;
+        const wz = ribbon.zStart + t * ribbon.length;
+        const wave = t * Math.PI * 2 + ribbon.phase + nowSec * 1.25;
+        const wx = ribbon.xBase + Math.sin(wave) * ribbon.ampX;
+        const wy = ribbon.yBase + 0.08 + Math.cos(wave * 0.85) * ribbon.ampY + t * 0.14;
+        const p = projectWorldPoint(wx, wy, wz, cameraZ, camRoll, camPitch);
+        if (p) pts.push({ ...p, t });
+      }
+
+      for (let i = 0; i < pts.length - 1; i++) {
+        const envelope = Math.sin(pts[i].t * Math.PI);
+        const alpha = depthAlpha(pts[i].dz, 5.6) * envelope * (ribbon.accent ? 0.50 : 0.40);
+        if (alpha <= 0.015) continue;
+        ctx.strokeStyle = ribbon.accent
+          ? `rgba(245, 245, 245, ${alpha.toFixed(3)})`
+          : `rgba(245, 245, 245, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.85, Math.min(2.4, pts[i].scale * 1.48));
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+        ctx.stroke();
+      }
+    });
+
+    // 2. Drifting 3D Ink Clouds passing at varied altitudes
+    SKY_CLOUDS_3D.forEach((cloud) => {
+      const dz = cloud.z - cameraZ;
+      if (dz < 0.25 || dz > 5.8) return;
+      const driftX = cloud.x + Math.sin(nowSec * 0.28 + cloud.z) * 0.22 + ((nowSec * cloud.driftSpeed) % 0.7);
+      const proj = projectWorldPoint(driftX, cloud.y, cloud.z, cameraZ, camRoll, camPitch);
+      if (!proj) return;
+
+      const alpha = depthAlpha(dz, 5.8) * 0.58;
+      if (alpha <= 0.02) return;
+      const sc = proj.scale * cloud.scale * 1.12;
+
+      ctx.save();
+      ctx.translate(proj.x, proj.y);
+      ctx.rotate(camRoll);
+      ctx.scale(sc, sc);
+      ctx.fillStyle = 'rgba(8, 8, 8, 0.78)';
+      ctx.strokeStyle = `rgba(240, 240, 240, ${alpha.toFixed(2)})`;
+      ctx.lineWidth = 1.75;
+      ctx.beginPath();
+      ctx.moveTo(-64, 14);
+      ctx.bezierCurveTo(-78, 2, -62, -16, -40, -10);
+      ctx.bezierCurveTo(-28, -32, 6, -34, 20, -14);
+      ctx.bezierCurveTo(42, -20, 66, -8, 58, 8);
+      ctx.bezierCurveTo(72, 12, 64, 20, 38, 18);
+      ctx.bezierCurveTo(8, 21, -34, 20, -64, 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // 3. Fast Wind Streamlines (airspeed rush proportional to scroll velocity + ambient breeze)
+    const airspeedBoost = Math.min(3.0, Math.abs(smoothVelocity) * 1.5);
+    const loopLen = 4.4;
+    WIND_STREAKS.forEach((streak) => {
+      const phaseZ = ((streak.zOffset - (cameraZ * 1.38 + nowSec * 0.52)) % loopLen + loopLen) % loopLen;
+      const wz = cameraZ + 0.34 + phaseZ;
+      const dynamicLen = streak.len * (1 + airspeedBoost * 0.95);
+      const p1 = projectWorldPoint(streak.x, streak.y, wz, cameraZ, camRoll, camPitch);
+      const p2 = projectWorldPoint(streak.x, streak.y, wz + dynamicLen, cameraZ, camRoll, camPitch);
+      if (!p1 || !p2) return;
+
+      const alpha = depthAlpha(p1.dz, 4.5) * streak.alpha * (0.58 + Math.min(0.68, airspeedBoost * 0.36));
+      if (alpha <= 0.02) return;
+      ctx.strokeStyle = streak.crimson
+        ? `rgba(245, 245, 245, ${(alpha * 0.92).toFixed(3)})`
+        : `rgba(245, 245, 245, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = Math.max(0.75, Math.min(2.0, p1.scale * 1.18));
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+    });
+
+    ctx.restore();
+  }
