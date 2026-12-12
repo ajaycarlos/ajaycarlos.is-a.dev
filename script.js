@@ -217,3 +217,30 @@ const PROJECTS = [
       }
     ]
   },
+  {
+    id: 'carlos-ai',
+    visual: 'assets/screenshots/carlosai.png',
+    visualType: 'screenshot',
+    title: 'CARLOS^ai',
+    displayTitleHtml: '<span class="carlos-pixel">CARLOS<sup>ai</sup></span>',
+    kind: 'AI Assistant',
+    year: '2025',
+    subtitle: 'Conversational Doubt & Thought Clarifier',
+    summary:
+      'AI to clear your random thoughts and doubts.',
+    highlights: [
+      'Focused conversational web interface backed by serverless AI API.',
+      'Designed for quick curiosity queries and follow-up explanations.'
+    ],
+    stack: ['JavaScript', 'Serverless API', 'AI Chat'],
+    ctaLabel: 'Open Chat',
+    links: [
+      {
+        label: 'Open CARLOS^ai',
+        icon: 'external',
+        href: '/chat.html',
+        external: false
+      }
+    ]
+  }
+];
