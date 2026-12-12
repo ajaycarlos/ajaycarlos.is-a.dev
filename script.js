@@ -1699,3 +1699,50 @@ const PROJECTS = [
       standardProjectList.appendChild(row);
     });
   }
+
+  function openProjectModal(project, triggerEl) {
+    if (!modal) return;
+    lastTriggerEl = triggerEl || document.activeElement;
+
+    modalKicker.textContent = `${project.kind}${project.year ? ` · ${project.year}` : ''}`;
+    if (project.displayTitleHtml) {
+      modalTitle.innerHTML = project.displayTitleHtml;
+    } else {
+      modalTitle.textContent = project.title;
+    }
+    modalSubtitle.textContent = project.subtitle || '';
+    modalSummary.textContent = project.summary;
+
+    modalHighlights.innerHTML = '';
+    (project.highlights || []).forEach((line) => {
+      const li = document.createElement('li');
+      li.textContent = line;
+      modalHighlights.appendChild(li);
+    });
+    modalHighlights.hidden = !(project.highlights && project.highlights.length);
+
+    modalTags.innerHTML = '';
+    (project.stack || []).forEach((tag) => {
+      const span = document.createElement('span');
+      span.className = 'tag-chip';
+      span.textContent = tag;
+      modalTags.appendChild(span);
+    });
+
+    modalActions.innerHTML = '';
+    (project.links || []).forEach((linkCfg, idx) => {
+      const btnClass = idx === 0 ? 'pixel-btn pixel-btn--primary' : 'pixel-btn pixel-btn--ghost';
+      modalActions.appendChild(createLinkElement(linkCfg, btnClass));
+    });
+
+    modal.hidden = false;
+    modalClose?.focus();
+  }
+
+  function closeProjectModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+    }
+  }
