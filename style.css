@@ -828,3 +828,47 @@ body[data-mode="standard"] .site-header {
   color: var(--ink-muted);
 }
 
+.std-section--projects {
+  padding: 56px 0 76px;
+}
+
+.section-divider,
+.whats-next-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 54px;
+}
+
+.section-divider::before,
+.whats-next-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1.5px dotted rgba(245, 245, 245, 0.24);
+  z-index: 0;
+}
+
+.section-badge,
+.whats-next-badge {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 rgba(245, 245, 245, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
