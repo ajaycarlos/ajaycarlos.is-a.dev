@@ -347,3 +347,53 @@ document.addEventListener("DOMContentLoaded", async () => {
         shareFact();
     });
 
+    const askTrigger = document.getElementById('ask-carlos-trigger');
+    if(askTrigger) askTrigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        body.classList.add('ai-modal-open');
+    });
+    
+    const modalCloseButton = document.getElementById('ai-modal-close-button');
+    if(modalCloseButton) modalCloseButton.addEventListener('click', () => {
+        body.classList.remove('ai-modal-open');
+    });
+
+    const aiForm = document.getElementById('ai-chat-form');
+    if(aiForm) aiForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (isAiResponding) return;
+
+        const input = document.getElementById('ai-chat-input');
+        const userInput = input.value.trim();
+        if (userInput === '') return;
+        
+        const responseArea = document.getElementById('ai-response-area');
+        responseArea.innerHTML = 'C.A.R.L.O.S. is thinking...';
+        input.value = '';
+        isAiResponding = true;
+
+        try {
+            const apiResponse = await fetch('/api/ask-carlos', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    question: userInput,
+                    contextFact: currentFact.fact 
+                }),
+            });
+
+            if (!apiResponse.ok) { throw new Error('Network response was not ok'); }
+            
+            const data = await apiResponse.json();
+            
+            typewriterForAi(data.answer, responseArea, () => {
+                isAiResponding = false;
+            });
+
+        } catch (error) {
+            console.error('Error fetching AI response:', error);
+            responseArea.innerText = 'Sorry, an error occurred. Please try again.';
+            isAiResponding = false;
+        }
+    });
+});
