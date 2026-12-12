@@ -1159,3 +1159,30 @@ const PROJECTS = [
     svg.appendChild(path);
     return svg;
   }
+
+  function createProjectLogo(item, imgClass, wrapClass = null) {
+    if (!item.logo) return null;
+
+    const img = document.createElement('img');
+    img.className = imgClass;
+    img.src = item.logo;
+    img.alt = '';
+    img.loading = 'lazy';
+
+    if (wrapClass) {
+      const wrap = document.createElement('div');
+      wrap.className = wrapClass;
+      wrap.setAttribute('aria-hidden', 'true');
+      img.addEventListener('error', () => {
+        wrap.remove();
+      });
+      wrap.appendChild(img);
+      return wrap;
+    }
+
+    img.setAttribute('aria-hidden', 'true');
+    img.addEventListener('error', () => {
+      img.remove();
+    });
+    return img;
+  }
