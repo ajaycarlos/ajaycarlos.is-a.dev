@@ -312,9 +312,9 @@ h3 {
 
 .terminal-dots { display: flex; gap: 6px; }
 .terminal-dots span { width: 12px; height: 12px; border-radius: 50%; }
-.terminal-dots span:nth-child(1) { background: #ff5f56; } 
-.terminal-dots span:nth-child(2) { background: #ffbd2e; } 
-.terminal-dots span:nth-child(3) { background: #27c93f; } 
+.terminal-dots span:nth-child(1) { background: #ffffff; } 
+.terminal-dots span:nth-child(2) { background: #a1a1a1; } 
+.terminal-dots span:nth-child(3) { background: #555555; } 
 
 .terminal-title { 
     margin: 0 auto; 
@@ -329,7 +329,7 @@ h3 {
     padding: 15px;
     font-family: var(--font-head);
     font-size: 0.75rem;
-    color: #4cd964; 
+    color: #e5e5e5;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
