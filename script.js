@@ -286,3 +286,41 @@ const PROJECTS = [
   const modalTags = document.getElementById('modal-tags');
   const modalActions = document.getElementById('modal-actions');
 
+  // =========================================================================
+  // Ordered Flight Stops: Stop 1 (Welcome) -> Stop 2 (Self-Intro) -> Stop 3+ (Projects)
+  // =========================================================================
+  const FLIGHT_STOPS = [
+    {
+      id: 'welcome',
+      kind: 'Flight Intro',
+      badge: '>',
+      title: 'Take flight.',
+      subtitle: 'Ajay Pulikkal · Sky Portfolio',
+      summary:
+        'Welcome aboard the paper glider. Scroll or swipe forward to glide through the mountain valley—meet who I am and explore the software I build.',
+      ctaLabel: 'Glide Ahead',
+      isWelcome: true
+    },
+    {
+      id: 'self-intro',
+      kind: 'About Me',
+      badge: 'A',
+      title: 'Ajay Pulikkal',
+      subtitle: 'B.Tech Student & Builder · Kerala, India',
+      summary:
+        "I'm a B.Tech student who builds local-first Android apps, cross-device desktop tools, Chrome extensions, and AI-powered web utilities.",
+      highlights: [
+        'Creator of JotPay (Android), SMOL (PyQt5 compressor), and NethrLink (PC-Android portal).',
+        'Builds practical tools with Kotlin, Python, JavaScript, and Gemini AI.',
+        'Focused on crisp UX, minimal bloat, and shipping real software.'
+      ],
+      stack: ['B.Tech Student', 'Android', 'Python', 'Web'],
+      ctaLabel: 'More About Me',
+      links: [
+        { label: 'About Section', icon: 'external', href: '#about', external: false, jumpToSection: 'about' },
+        { label: 'GitHub', icon: 'github', href: 'https://github.com/ajaycarlos', external: true }
+      ],
+      isIntro: true
+    },
+    ...PROJECTS.map((project) => ({ ...project, isProject: true }))
+  ];
