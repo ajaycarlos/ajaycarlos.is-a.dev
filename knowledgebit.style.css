@@ -93,3 +93,72 @@ body {
   text-align: center;
 }
 
+/* ================= 5. Explore Sidebar ================= */
+#explore-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 50%;
+  max-width: 400px;
+  background-color: var(--sidebar-bg-color);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--sidebar-border-color);
+  z-index: 1002;
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+body.sidebar-open #explore-sidebar {
+  transform: translateX(0);
+}
+
+#explore-sidebar .sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--sidebar-border-color);
+}
+
+#sidebar-close-button {
+  font-size: 28px;
+  color: var(--text-secondary-color);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+#sidebar-close-button:hover {
+  color: var(--text-color);
+  transform: rotate(90deg);
+}
+
+#explore-sidebar h2 {
+  font-family: 'Mojangles', sans-serif;
+  font-size: 24px;
+  text-align: left;
+}
+
+#explore-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#explore-sidebar .nav-link {
+  font-family: 'Mojangles', sans-serif; /* This applies the Minecraft font */
+  font-size: 18px;
+  color: var(--text-color);
+  text-decoration: none;
+  margin-bottom: 15px;
+  transition: color 0.2s ease;
+}
+
+#explore-sidebar .nav-link:hover {
+  color: var(--text-secondary-color);
+}
+
+
