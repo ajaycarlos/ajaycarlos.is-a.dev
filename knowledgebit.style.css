@@ -1,26 +1,43 @@
-/* ================= 1. THEME DEFINITIONS (CSS Variables) ================= */
+/* ================= 1. THEME DEFINITIONS (Black & White Palette) ================= */
 :root {
-  --bg-color: #000;
-  --text-color: #fff;
-  --text-secondary-color: #aaa;
-  --text-tertiary-color: #ccc;
-  --box-bg-color: rgba(255, 255, 255, 0.08);
-  --box-shadow-color: rgba(255, 255, 255, 0.2);
-  --star-color: #FFF;
-  --sidebar-bg-color: rgba(10, 10, 10, 0.9);
-  --sidebar-border-color: #333;
+  color-scheme: dark;
+  --bg-color: #080808;
+  --surface-color: #111111;
+  --surface-elevated: #191919;
+  --text-color: #f5f5f5;
+  --text-secondary-color: #9e9e9e;
+  --text-tertiary-color: #d0d0d0;
+  --border-color: #282828;
+  --border-strong: #e5e5e5;
+  --box-bg-color: rgba(17, 17, 17, 0.92);
+  --box-shadow-color: rgba(245, 245, 245, 0.14);
+  --btn-shadow-color: rgba(245, 245, 245, 0.22);
+  --btn-shadow-hover: rgba(245, 245, 245, 0.45);
+  --star-color: #f5f5f5;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 body.light-theme {
-  --bg-color: #f0f2f5;
-  --text-color: #1c1e21;
-  --text-secondary-color: #65676b;
-  --text-tertiary-color: #333;
-  --box-bg-color: rgba(0, 0, 0, 0.05);
-  --box-shadow-color: rgba(0, 0, 0, 0.1);
-  --star-color: #333;
-  --sidebar-bg-color: rgba(255, 255, 255, 0.9);
-  --sidebar-border-color: #ddd;
+  color-scheme: light;
+  --bg-color: #f5f5f5;
+  --surface-color: #ffffff;
+  --surface-elevated: #ebebeb;
+  --text-color: #080808;
+  --text-secondary-color: #555555;
+  --text-tertiary-color: #262626;
+  --border-color: #d4d4d4;
+  --border-strong: #111111;
+  --box-bg-color: rgba(255, 255, 255, 0.92);
+  --box-shadow-color: rgba(8, 8, 8, 0.12);
+  --btn-shadow-color: rgba(8, 8, 8, 0.18);
+  --btn-shadow-hover: rgba(8, 8, 8, 0.35);
+  --star-color: #111111;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 /* ================= 2. Animated Starfield Background ================= */
@@ -32,6 +49,7 @@ body.light-theme {
   height: 100%;
   z-index: -1;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .stars {
@@ -41,7 +59,10 @@ body.light-theme {
   width: 200%;
   height: 200%;
   animation: animStar 50s linear infinite;
-  background-image: radial-gradient(1px 1px at 20px 30px, var(--star-color), transparent), radial-gradient(1px 1px at 90px 60px, var(--star-color), transparent), radial-gradient(1.5px 1.5px at 150px 120px, var(--star-color), transparent);
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, var(--star-color), transparent),
+    radial-gradient(1px 1px at 90px 60px, var(--star-color), transparent),
+    radial-gradient(1.5px 1.5px at 150px 120px, var(--star-color), transparent);
 }
 
 #stars1 {
@@ -50,13 +71,18 @@ body.light-theme {
 }
 
 #stars2 {
-  background-image: radial-gradient(1.5px 1.5px at 40px 80px, var(--star-color), transparent), radial-gradient(2px 2px at 160px 20px, var(--star-color), transparent), radial-gradient(1.5px 1.5px at 250px 180px, var(--star-color), transparent);
+  background-image:
+    radial-gradient(1.5px 1.5px at 40px 80px, var(--star-color), transparent),
+    radial-gradient(2px 2px at 160px 20px, var(--star-color), transparent),
+    radial-gradient(1.5px 1.5px at 250px 180px, var(--star-color), transparent);
   background-size: 300px 300px;
   animation-duration: 150s;
 }
 
 #stars3 {
-  background-image: radial-gradient(2.5px 2.5px at 100px 100px, var(--star-color), transparent), radial-gradient(3px 3px at 250px 320px, var(--star-color), transparent);
+  background-image:
+    radial-gradient(2.5px 2.5px at 100px 100px, var(--star-color), transparent),
+    radial-gradient(3px 3px at 250px 320px, var(--star-color), transparent);
   background-size: 450px 450px;
   animation-duration: 200s;
 }
@@ -66,260 +92,222 @@ body.light-theme {
   to { transform: translate(-100%, -100%); }
 }
 
-/* ================= 3. Define the custom font ================= */
-@font-face {
-  font-family: 'Mojangles';
-  src: url('Minecraft.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap; /* ADDED: This prevents invisible text while loading */
+/* ================= 3. General Body & Layout ================= */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ================= 4. General Body & Layout ================= */
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  overflow: hidden;
-  height: 100vh;
-  width: 100vw;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 88px 20px 136px;
+  transition: background-color 0.25s ease, color 0.25s ease;
   -webkit-text-size-adjust: none;
   text-rendering: optimizeLegibility;
-  letter-spacing: 0.3px;
   line-height: 1.6;
   text-align: center;
 }
 
-/* ================= 5. Explore Sidebar ================= */
-#explore-sidebar {
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+/* ================= 4. Minimal Top Bar & Back Button ================= */
+.kb-topbar {
   position: fixed;
   top: 0;
   left: 0;
-  height: 100vh;
-  width: 50%;
-  max-width: 400px;
-  background-color: var(--sidebar-bg-color);
-  backdrop-filter: blur(10px);
-  border-right: 1px solid var(--sidebar-border-color);
-  z-index: 1002;
-  transform: translateX(-100%);
-  transition: transform 0.5s ease-in-out;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-}
-
-body.sidebar-open #explore-sidebar {
-  transform: translateX(0);
-}
-
-#explore-sidebar .sidebar-header {
-  display: flex;
-  justify-content: space-between;
+  right: 0;
+  height: 68px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding-bottom: 20px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--sidebar-border-color);
+  gap: 12px;
+  z-index: 1000;
+  pointer-events: none;
 }
 
-#sidebar-close-button {
-  font-size: 28px;
-  color: var(--text-secondary-color);
-  cursor: pointer;
-  transition: color 0.2s ease, transform 0.2s ease;
+.kb-topbar > * {
+  pointer-events: auto;
 }
 
-#sidebar-close-button:hover {
-  color: var(--text-color);
-  transform: rotate(90deg);
-}
-
-#explore-sidebar h2 {
-  font-family: 'Mojangles', sans-serif;
-  font-size: 24px;
-  text-align: left;
-}
-
-#explore-sidebar nav {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-#explore-sidebar .nav-link {
-  font-family: 'Mojangles', sans-serif; /* This applies the Minecraft font */
-  font-size: 18px;
+.back-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  background-color: var(--surface-color);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--btn-shadow-color);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
   color: var(--text-color);
   text-decoration: none;
-  margin-bottom: 15px;
-  transition: color 0.2s ease;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-#explore-sidebar .nav-link:hover {
-  color: var(--text-secondary-color);
+.back-btn:hover {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  border-color: var(--text-color);
+  box-shadow: 3px 3px 0 var(--btn-shadow-hover);
+  transform: translate(-1px, -1px);
 }
 
+.back-btn:active {
+  transform: translate(0, 0);
+}
 
-/* ================= 6. Theme Switcher ================= */
+.back-btn-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.14s ease;
+}
+
+.back-btn:hover .back-btn-arrow {
+  transform: translateX(-2px);
+}
+
+.kb-brand {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+#since-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-color);
+}
+
+/* ================= 5. Theme Switcher (Monochrome) ================= */
 #theme-switcher {
-  position: fixed;
-  top: 20px;
-  right: 20px;
+  justify-self: end;
+  position: relative;
   width: 24px;
   height: 24px;
+  border-radius: 50%;
   cursor: pointer;
-  z-index: 1001;
 }
 
-.icon-sun, .icon-moon {
+.icon-sun,
+.icon-moon {
   width: 100%;
   height: 100%;
   position: absolute;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  top: 0;
+  left: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .icon-sun {
-  background-color: #FFD700;
+  background-color: var(--text-color);
   border-radius: 50%;
-  box-shadow: 0 0 10px #FFD700;
+  box-shadow: 0 0 8px var(--box-shadow-color);
 }
 
 .icon-moon {
   width: 18px;
   height: 18px;
+  top: 3px;
+  left: 3px;
   border-radius: 50%;
-  box-shadow: 4px -4px 0 0 #f0f0f0;
+  box-shadow: 4px -4px 0 0 var(--text-color);
 }
 
 body.light-theme .icon-moon { opacity: 0; transform: scale(0); }
 body:not(.light-theme) .icon-sun { opacity: 0; transform: scale(0); }
 
-
-/* ================= 7. Page Elements ================= */
-/*
-  INTRO VIDEO STYLES DISABLED: preserved for future use.
-  #video-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-    cursor: pointer;
-  }
-  
-  #intro-video {
-    width: 50vw;
-    max-width: 600px;
-    max-height: 600px;
-  }
-*/
-
-#menu-button {
-  position: fixed;
-  top: 38px;
-  left: 20px;
-  width: 18px;
-  height: 6px;
-  z-index: 1000;
-  /* opacity: 0; // Intro-only hidden state disabled */
-  opacity: 1;
-  transition: opacity 2s ease, transform 0.2s ease;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-#menu-button .bar {
-  width: 100%;
-  height: 2px;
-  background-color: var(--text-color);
-  transition: background-color 0.3s ease;
-}
-
-#menu-button:hover .bar {
-  background-color: var(--text-secondary-color);
-}
-
-
-#logo, #since-logo-text, #since-text {
-  position: fixed;
-  color: var(--text-color);
-  z-index: 1000;
-  /* opacity: 0; // Intro-only hidden state disabled */
-  opacity: 1;
-}
-
-#logo {
-  top: 25px;
-  left: 24px;
-  width: 32px;
-  height: auto;
-  transition: opacity 2s ease;
-  cursor: default;
-}
-
-#since-logo-text {
-  top: 61px;
-  left: 24px;
-  width: 32px;
-  font-size: 7px;
-  white-space: nowrap;
-  transition: opacity 2s ease;
-}
-
-#since-text {
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 24px;
-  font-weight: bold;
-  transition: opacity 2s ease;
-}
-
+/* ================= 6. Main KnowledgeBit Card ================= */
 #main-content-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* opacity: 0; // Intro-only hidden state disabled */
-  opacity: 1;
-  transition: opacity 1s ease 1s;
+  gap: 16px;
+  width: 100%;
+  max-width: 780px;
 }
 
 #knowledge-box {
   position: relative;
-  max-width: 700px;
-  min-height: 80px;
-  padding: 20px 30px;
-  border-radius: 20px;
+  flex: 1 1 auto;
+  max-width: 680px;
+  min-height: 88px;
+  padding: 24px 30px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-color);
   background-color: var(--box-bg-color);
   color: var(--text-color);
-  font-size: 15px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
   cursor: pointer;
-  line-height: 1.5;
-  letter-spacing: 0.5px;
+}
+
+#knowledge-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 32px var(--box-shadow-color);
 }
 
 #knowledge-bit-text {
-  font-family: 'Mojangles', sans-serif;
-  text-transform: uppercase;
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--text-color);
 }
 
 #knowledge-explanation {
-  margin-top: 15px;
-  font-size: 14px;
+  margin: 14px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
   color: var(--text-tertiary-color);
-  line-height: 1.4;
-  font-family: 'Fedorka', sans-serif;
-  text-transform: none;
+  line-height: 1.6;
+}
+
+#knowledge-explanation:empty {
+  display: none;
 }
 
 .typing::after {
@@ -333,47 +321,94 @@ body:not(.light-theme) .icon-sun { opacity: 0; transform: scale(0); }
   50% { opacity: 1; }
 }
 
-/* ================= 8. AI Chat Interface ================= */
+.kb-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+#refresh-button,
+#share-button {
+  color: var(--text-secondary-color);
+  cursor: pointer;
+  line-height: 1;
+  padding: 6px;
+  border-radius: 8px;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+#refresh-button {
+  font-size: 26px;
+}
+
+#share-button {
+  font-size: 22px;
+  transform: rotate(-20deg);
+}
+
+#refresh-button:hover,
+#share-button:hover {
+  color: var(--text-color);
+}
+
+#refresh-button:hover {
+  transform: rotate(360deg);
+}
+
+#share-button:hover {
+  transform: scale(1.15) rotate(0deg);
+}
+
+/* ================= 7. AI Chat Interface ================= */
 #ask-carlos-trigger {
   position: fixed;
-  bottom: 80px;
+  bottom: 76px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 12px;
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   color: var(--text-secondary-color);
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.4s ease, color 0.2s ease;
   visibility: hidden;
+  white-space: nowrap;
 }
 
-/* EDITED: Added this rule to apply the Mojangles font to the 'CARLOSai' text */
+#ask-carlos-trigger:hover {
+  color: var(--text-color);
+}
+
 .carlos-ai-font {
-  font-family: 'Mojangles', sans-serif;
-  text-transform: uppercase;
-  font-style: normal;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-color);
 }
 
 .carlos-ai-font sup {
-  text-transform: lowercase;
+  font-weight: 600;
+  font-size: 0.7em;
 }
 
 #ai-modal {
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%) scale(0.9);
+  transform: translate(-50%, -50%) scale(0.95);
   width: 90%;
   max-width: 600px;
-  padding: 20px;
-  border-radius: 20px;
-  background-color: var(--box-bg-color);
-  backdrop-filter: blur(10px);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--surface-color);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   z-index: 1003;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
 }
 
 body.ai-modal-open #ai-modal {
@@ -385,26 +420,35 @@ body.ai-modal-open #ai-modal {
 #ai-modal-close-button {
   position: absolute;
   top: 10px;
-  right: 15px;
+  right: 14px;
   font-size: 24px;
+  line-height: 1;
   color: var(--text-secondary-color);
   cursor: pointer;
+  padding: 4px;
+}
+
+#ai-modal-close-button:hover {
+  color: var(--text-color);
 }
 
 #ai-chat-form {
   display: flex;
   align-items: center;
+  margin-top: 8px;
 }
 
 #ai-chat-input {
   flex-grow: 1;
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--text-secondary-color);
+  border-bottom: 1.5px solid var(--border-color);
   color: var(--text-color);
-  font-size: 14px;
-  padding: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  padding: 8px 4px;
 }
+
 #ai-chat-input:focus {
   outline: none;
   border-bottom-color: var(--text-color);
@@ -417,73 +461,42 @@ body.ai-modal-open #ai-modal {
   font-size: 20px;
   cursor: pointer;
   margin-left: 10px;
+  padding: 4px;
   transform: rotate(-20deg);
-  transition: transform 0.3s ease, color 0.3s ease;
+  transition: transform 0.25s ease, color 0.2s ease;
 }
+
 #ai-chat-form button:hover {
   color: var(--text-color);
-  transform: scale(1.2) rotate(0deg);
+  transform: scale(1.15) rotate(0deg);
 }
 
 #ai-response-area {
-  margin-top: 15px;
+  margin-top: 16px;
   text-align: left;
-  font-style: italic;
   color: var(--text-tertiary-color);
   min-height: 80px;
+  max-height: 45dvh;
+  overflow-y: auto;
   position: relative;
-  line-height: 1.5;
-  font-size: 14px;
+  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
 }
 
-.flying-star {
-  position: fixed;
-  background-color: var(--star-color);
-  border-radius: 50%;
-  z-index: 1004;
-  pointer-events: none;
-}
-
-
-/* ================= 9. Action Buttons & Footer ================= */
-#refresh-button, #share-button {
-  color: var(--text-secondary-color);
-  cursor: pointer;
-  transition: transform 0.3s ease, color 0.3s ease;
-}
-#refresh-button {
-  font-size: 28px;
-  margin-left: 20px;
-}
-#share-button {
-  font-size: 24px;
-  margin-left: 15px;
-  transform: rotate(-20deg);
-}
-#refresh-button:hover, #share-button:hover {
-  color: var(--text-color);
-}
-#refresh-button:hover { transform: rotate(360deg); }
-#share-button:hover { transform: scale(1.2) rotate(0deg); }
-
-
-#knowledge-box:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 30px var(--box-shadow-color);
-}
-
+/* ================= 8. Live Clock & Footer ================= */
 #live-clock {
   position: fixed;
-  bottom: 20px;
+  bottom: 34px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  font-family: 'Fedorka', sans-serif;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
-  letter-spacing: 1px;
-  opacity: 0;
-  transition: opacity 2s ease;
-  font-size: 18px;
+  letter-spacing: 0.04em;
+  opacity: 1;
+  font-size: 1rem;
   color: var(--text-color);
 }
 
@@ -492,13 +505,13 @@ body.ai-modal-open #ai-modal {
 }
 
 .separator {
-  margin: 0 5px;
+  margin: 0 4px;
   line-height: 1.2em;
 }
 
 .digit-box {
   position: relative;
-  width: 0.8em;
+  width: 0.72em;
   height: 1.2em;
   margin: 0 1px;
   overflow: hidden;
@@ -533,53 +546,118 @@ body.ai-modal-open #ai-modal {
 
 #footer-text {
   position: fixed;
-  bottom: 5px;
+  bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 10px;
+  width: calc(100% - 32px);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
   color: var(--text-secondary-color);
-  opacity: 0;
-  transition: opacity 2s ease;
+  opacity: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-#tap-to-enter {
-  position: absolute;
-  color: var(--text-secondary-color);
-  font-size: 16px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.5s ease;
-  cursor: pointer;
-  z-index: 1000;
-}
-
-
-/* ================= 10. Media Queries ================= */
+/* ================= 9. Media Queries ================= */
 @media (max-width: 768px) {
-  #since-text { font-size: 18px; }
-  #main-content-container { width: 90%; }
-  #knowledge-box { font-size: 16px; padding: 15px 20px; line-height: 1.3; }
-  #knowledge-explanation { font-size: 13px; }
-  #ai-response-area { font-size: 13px; }
-  #refresh-button { font-size: 24px; margin-left: 15px; }
-  #share-button { font-size: 22px; }
-  #live-clock { font-size: 16px; }
-  
-  #logo { width: 32px; left: 20px; top: 25px; } 
-  #since-logo-text { width: 32px; top: 61px; font-size: 7px; left: 20px; }
-}
+  .kb-topbar {
+    height: 62px;
+    padding: 0 16px;
+  }
 
-@media (max-width: 480px) {
-  #since-text { font-size: 14px; }
-  #knowledge-box { font-size: 14px; line-height: 1.2; padding: 10px 15px; }
-  #knowledge-explanation { font-size: 12px; }
-  #ai-response-area { font-size: 12px; }
-  #live-clock { font-size: 10px; }
-  #logo { width: 32px; left: 20px; top: 25px; }
-  #since-logo-text { width: 32px; top: 61px; font-size: 7px; left: 20px; }
+  #since-text {
+    font-size: 1.05rem;
+  }
+
+  #main-content-container {
+    gap: 12px;
+  }
+
+  #knowledge-box {
+    padding: 20px 22px;
+  }
+
+  #knowledge-bit-text {
+    font-size: 1rem;
+  }
+
+  #knowledge-explanation {
+    font-size: 0.875rem;
+  }
+
+  #refresh-button {
+    font-size: 23px;
+  }
+
+  #share-button {
+    font-size: 20px;
+  }
 }
 
 @media (max-width: 600px) {
-  #live-clock { bottom: 40px; }
-  #footer-text { bottom: 8px; font-size: 10px; }
+  body {
+    padding: 76px 14px 128px;
+  }
+
+  .kb-topbar {
+    height: 58px;
+    padding: 0 14px;
+  }
+
+  .back-btn {
+    padding: 7px 11px;
+    font-size: 0.8125rem;
+    gap: 5px;
+  }
+
+  #logo {
+    width: 22px;
+    height: 22px;
+  }
+
+  #since-text {
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+  }
+
+  #main-content-container {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  #knowledge-box {
+    width: 100%;
+    padding: 18px 18px;
+  }
+
+  #ask-carlos-trigger {
+    bottom: 72px;
+    font-size: 0.78rem;
+  }
+
+  #live-clock {
+    bottom: 34px;
+    font-size: 0.9rem;
+  }
+
+  #footer-text {
+    bottom: 8px;
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .kb-brand {
+    gap: 7px;
+  }
+
+  #since-text {
+    font-size: 0.875rem;
+  }
+
+  #knowledge-bit-text {
+    font-size: 0.95rem;
+  }
 }

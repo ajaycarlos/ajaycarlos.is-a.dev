@@ -192,10 +192,8 @@ function startAnimations() {
     const elementsToFadeIn = [
         document.getElementById("logo"),
         document.getElementById("since-text"),
-        document.getElementById("since-logo-text"),
         document.getElementById("footer-text"),
-        document.getElementById("live-clock"),
-        document.getElementById("menu-button")
+        document.getElementById("live-clock")
     ];
 
     let animationHasRun = false;
@@ -290,13 +288,14 @@ async function shareFact() {
 // ========================
 // 10️⃣ Start everything when DOM content loaded
 document.addEventListener("DOMContentLoaded", async () => {
-    // EDITED: Changed all instances of document.documentElement back to document.body
     const body = document.body;
+
+    if (localStorage.getItem('carlosTheme') === 'light') {
+        body.classList.add('light-theme');
+    }
 
     const themeSwitcher = document.getElementById('theme-switcher');
     
-    // NOTE: The initial theme application is handled by a script in the <head> of the HTML file.
-    // This listener is only for toggling the theme on click.
     const toggleTheme = () => {
         body.classList.toggle('light-theme');
         localStorage.setItem('carlosTheme', body.classList.contains('light-theme') ? 'light' : 'dark');
@@ -304,24 +303,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if(themeSwitcher) themeSwitcher.addEventListener('click', toggleTheme);
     
-    const menuButton = document.getElementById('menu-button');
-    if(menuButton) menuButton.addEventListener('click', (event) => {
-      event.preventDefault();
-      body.classList.toggle('sidebar-open');
-    });
-    
-    const closeButton = document.getElementById('sidebar-close-button');
-    if(closeButton) closeButton.addEventListener('click', () => {
-        body.classList.remove('sidebar-open');
-    });
-    
     await loadKnowledgeBits(); 
     showKnowledgeBit();
     startLiveClock();
     // INTRO VIDEO DISABLED: startAnimations(); // Original intro function is preserved above for future use.
     
     const knowledgeBox = document.getElementById("knowledge-box");
-    if(knowledgeBox) knowledgeBox.addEventListener("click", () => {
+    const toggleExplanation = () => {
         const explanationElement = document.getElementById("knowledge-explanation");
         const askTrigger = document.getElementById('ask-carlos-trigger');
 
@@ -333,7 +321,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         else if (explanationElement.innerHTML === '' && !isTyping) {
             typeWriter();
         }
-    });
+    };
+    if(knowledgeBox) {
+        knowledgeBox.addEventListener("click", toggleExplanation);
+        knowledgeBox.addEventListener("keydown", (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleExplanation();
+            }
+        });
+    }
 
     const refreshButton = document.getElementById("refresh-button");
     if(refreshButton) refreshButton.addEventListener("click", (event) => {
@@ -356,6 +353,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const modalCloseButton = document.getElementById('ai-modal-close-button');
     if(modalCloseButton) modalCloseButton.addEventListener('click', () => {
         body.classList.remove('ai-modal-open');
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && body.classList.contains('ai-modal-open')) {
+            body.classList.remove('ai-modal-open');
+        }
     });
 
     const aiForm = document.getElementById('ai-chat-form');

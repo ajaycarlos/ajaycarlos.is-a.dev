@@ -46,15 +46,11 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="knowledgebit.style.css?v=1.0">
+  <link rel="stylesheet" href="knowledgebit.style.css?v=2.0">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ae2ca7df2a347278657c9f7241868c9"}'></script>
   </head>
@@ -66,42 +62,41 @@
     <div class="stars" id="stars3"></div>
   </div>
 
-  <div id="theme-switcher" title="Toggle Theme">
-    <div class="icon-sun"></div>
-    <div class="icon-moon"></div>
-  </div>
+  <header class="kb-topbar">
+    <a href="index.html" class="back-btn" id="back-button" aria-label="Back to main portfolio">
+      <span class="back-btn-arrow" aria-hidden="true">&#8592;</span>
+      <span>Back</span>
+    </a>
 
-  <!--
-  INTRO VIDEO DISABLED: preserved for future use.
-  <div id="video-container">
-    <video id="intro-video" autoplay muted playsinline>
-      <source src="logo.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-    <div id="tap-to-enter">Tap to Enter</div>
-  </div>
-  -->
+    <div class="kb-brand">
+      <img id="logo" src="logo.png" alt="C.A.R.L.O.S. logo — personal website of Ajay Pulikkal (@ajaycarlos)">
+      <h1 id="since-text">C.A.R.L.O.S</h1>
+    </div>
 
-  <img id="logo" src="logo.png" alt="C.A.R.L.O.S. logo — personal website of Ajay Pulikkal (@ajaycarlos)">
-  <div id="since-logo-text">Since 2025</div>
-  <h1 id="since-text" style="margin:0">C.A.R.L.O.S</h1>
+    <button type="button" id="theme-switcher" title="Toggle Theme" aria-label="Toggle color theme">
+      <div class="icon-sun"></div>
+      <div class="icon-moon"></div>
+    </button>
+  </header>
 
-  <div id="main-content-container">
-    <div id="knowledge-box">
+  <main id="main-content-container">
+    <div id="knowledge-box" role="button" tabindex="0" aria-label="Show or hide explanation for this fact">
       <span id="knowledge-bit-text"></span>
       <p id="knowledge-explanation"></p>
     </div>
-    <div id="refresh-button">&#8635;</div>
-    <div id="share-button">&#10148;</div>
-  </div>
+    <div class="kb-actions">
+      <button type="button" id="refresh-button" title="Next fact" aria-label="Load another fact">&#8635;</button>
+      <button type="button" id="share-button" title="Share fact" aria-label="Share this fact">&#10148;</button>
+    </div>
+  </main>
 
-  <div id="ask-carlos-trigger">Have a doubt? Ask <span class="carlos-ai-font">CARLOS<sup>ai</sup></span></div>
+  <button type="button" id="ask-carlos-trigger">Have a doubt? Ask <span class="carlos-ai-font">CARLOS<sup>ai</sup></span></button>
 
-  <div id="ai-modal">
-    <div id="ai-modal-close-button">&times;</div>
+  <div id="ai-modal" role="dialog" aria-modal="true" aria-label="Ask CARLOS AI">
+    <button type="button" id="ai-modal-close-button" aria-label="Close AI dialog">&times;</button>
     <form id="ai-chat-form">
       <input type="text" id="ai-chat-input" placeholder="Ask a follow-up question..." autocomplete="off">
-      <button type="submit">&#10148;</button>
+      <button type="submit" aria-label="Send question">&#10148;</button>
     </form>
     <div id="ai-response-area"></div>
   </div>
@@ -125,7 +120,7 @@
 
   <div id="footer-text">Ajay Pulikkal (@ajaycarlos) · Student Developer · Creator of JotPay · C.A.R.L.O.S</div>
 
-  <script src="knowledgebit.script.js?v=2.8"></script>
+  <script src="knowledgebit.script.js?v=3.0"></script>
   
 </body>
 </html>
