@@ -1343,3 +1343,51 @@ const PROJECTS = [
       isEnd: true
     });
   }
+
+  function updateCloudBanners() {
+    const mobileScaleCap = viewWidth < 520 ? 0.94 : 1.04;
+    const tppBlend = 1 - smoothstep(0.02, 0.72, cameraZ);
+    const worldRoll = gliderRoll * (0.44 + 0.34 * (1 - tppBlend));
+    const worldPitch = gliderPitch * (0.48 * (1 - tppBlend));
+
+    bannerNodes.forEach((node) => {
+      const dz = node.worldZ - cameraZ;
+      if (dz < 0.10 || dz > 3.40) {
+        node.el.style.opacity = '0';
+        node.el.style.visibility = 'hidden';
+        node.el.classList.remove('is-interactive', 'is-active-stop');
+        return;
+      }
+
+      const proj = projectWorldPoint(node.worldX, node.worldY, node.worldZ, cameraZ, worldRoll, worldPitch);
+      if (!proj) {
+        node.el.style.opacity = '0';
+        node.el.style.visibility = 'hidden';
+        node.el.classList.remove('is-interactive', 'is-active-stop');
+        return;
+      }
+
+      // Smooth fade as cloud-banner drifts in from horizon and passes behind camera
+      let opacity = 1;
+      if (dz > 2.30) opacity = Math.max(0, (3.40 - dz) / 1.10);
+      else if (dz < 0.20) opacity = Math.max(0, (dz - 0.10) / 0.10);
+
+      const clampedScale = Math.min(mobileScaleCap, proj.scale * 1.05);
+      const margin = viewWidth < 520 ? 164 : 265;
+      const safeX = clamp(proj.x, margin, viewWidth - margin);
+
+      // Keep cloud-banners clear of top header and lower paper-glider wings
+      const minY = viewWidth < 820 ? 225 : 198;
+      const maxY = viewHeight * 0.62;
+      const safeY = dz < 0.78 ? clamp(proj.y, minY, maxY) : proj.y;
+
+      node.el.style.visibility = 'visible';
+      node.el.style.opacity = opacity.toFixed(3);
+      node.el.style.zIndex = String(Math.round(1000 - dz * 100));
+      node.el.style.transform = `translate3d(${safeX.toFixed(1)}px, ${safeY.toFixed(1)}px, 0) translate(-50%, -50%) scale(${clampedScale.toFixed(3)})`;
+
+      const interactive = dz >= 0.18 && dz <= 1.15;
+      node.el.classList.toggle('is-interactive', interactive);
+      node.el.classList.toggle('is-active-stop', node.stopIdx !== -1 && lockedStopIndex === node.stopIdx);
+    });
+  }
