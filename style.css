@@ -484,3 +484,28 @@ body[data-mode="standard"] .site-header {
   background: var(--bg);
 }
 
+/* End-of-Flight "FLY BACK TO START" Cloud-Banner */
+.sky-end-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  background: #0d0d0d;
+  border: 2.5px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: 5px 5px 0 #000000;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.sky-end-banner:hover {
+  background: var(--accent-deep);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
