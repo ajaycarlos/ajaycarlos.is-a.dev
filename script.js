@@ -1226,3 +1226,120 @@ const PROJECTS = [
     svg.append(cloudPath, sketchPath, wispPath);
     return svg;
   }
+
+  function buildCloudBanners() {
+    if (!bannersLayer) return;
+    bannersLayer.innerHTML = '';
+    bannerNodes.length = 0;
+
+    // Ordered Stops: Welcome -> Self-Intro -> Projects
+    FLIGHT_STOPS.forEach((stop, idx) => {
+      const side = idx === 0 ? -1 : idx % 2 === 1 ? 1 : -1;
+      const worldZ = FIRST_STOP_Z + idx * STOP_SPACING;
+      const worldY = 0.08 + (idx % 2) * 0.04;
+
+      const anchor = document.createElement('div');
+      anchor.className = 'cloud-banner-anchor';
+
+      const floatWrap = document.createElement('div');
+      floatWrap.className = 'cloud-banner-float';
+      floatWrap.style.animationDelay = `${(-idx * 1.15).toFixed(2)}s`;
+
+      const card = document.createElement('article');
+      card.className = stop.isWelcome ? 'cloud-banner cloud-banner--welcome' : 'cloud-banner';
+      card.appendChild(createCloudSvgBackdrop());
+
+      const kicker = document.createElement('p');
+      kicker.className = 'sign-kicker';
+      kicker.textContent = stop.kind;
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'sign-title-row';
+
+      if (!stop.isWelcome && stop.logo) {
+        const logoEl = createProjectLogo(stop, 'sign-logo-img');
+        if (logoEl) titleRow.appendChild(logoEl);
+      }
+
+      const title = document.createElement(idx === 0 ? 'h1' : 'h2');
+      title.className = 'sign-title';
+      if (stop.displayTitleHtml) {
+        title.innerHTML = stop.displayTitleHtml;
+      } else {
+        title.textContent = stop.title;
+      }
+      titleRow.appendChild(title);
+
+      const subtitle = document.createElement('p');
+      subtitle.className = 'sign-subtitle';
+      subtitle.textContent = stop.year ? `${stop.subtitle} · ${stop.year}` : stop.subtitle;
+
+      const desc = document.createElement('p');
+      desc.className = 'sign-desc';
+      desc.textContent = stop.summary;
+
+      const actionsRow = document.createElement('div');
+      actionsRow.className = 'sign-actions';
+
+      const cta = document.createElement('button');
+      cta.type = 'button';
+      cta.className = 'sign-cta-btn';
+      cta.innerHTML = `${stop.ctaLabel || 'View Details'} <span aria-hidden="true">&#8594;</span>`;
+      cta.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (stop.isWelcome) {
+          goToStop(1);
+        } else {
+          openProjectModal(stop, cta);
+        }
+      });
+      actionsRow.appendChild(cta);
+
+      if (stop.links && stop.links.length) {
+        stop.links.forEach((linkCfg) => {
+          const iconLink = createLinkElement(linkCfg, 'sign-icon-link', { iconOnly: true });
+          actionsRow.appendChild(iconLink);
+        });
+      }
+
+      card.append(kicker, titleRow, subtitle, desc, actionsRow);
+      floatWrap.appendChild(card);
+      anchor.appendChild(floatWrap);
+      bannersLayer.appendChild(anchor);
+
+      bannerNodes.push({
+        el: anchor,
+        stopIdx: idx,
+        side,
+        worldX: side * 0.68,
+        worldY,
+        worldZ,
+        isEnd: false
+      });
+    });
+
+    // End-of-Flight "BACK TO THE START" Cloud-Banner
+    const endAnchor = document.createElement('div');
+    endAnchor.className = 'cloud-banner-anchor';
+    const endFloat = document.createElement('div');
+    endFloat.className = 'cloud-banner-float';
+    const endBtn = document.createElement('button');
+    endBtn.type = 'button';
+    endBtn.className = 'sky-end-banner';
+    endBtn.innerHTML = '<span aria-hidden="true">&#8592;</span> Fly back to start';
+    endBtn.addEventListener('click', () => {
+      jumpToPosition(0, -1);
+    });
+    endFloat.appendChild(endBtn);
+    endAnchor.appendChild(endFloat);
+    bannersLayer.appendChild(endAnchor);
+    bannerNodes.push({
+      el: endAnchor,
+      stopIdx: -1,
+      side: 0,
+      worldX: 0,
+      worldY: 0.06,
+      worldZ: END_BANNER_Z,
+      isEnd: true
+    });
+  }
