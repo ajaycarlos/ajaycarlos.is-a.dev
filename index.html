@@ -108,3 +108,18 @@
       <!-- Dynamic 3D-projected Drifting Cloud-Banners -->
       <div id="cloud-banners-layer" class="cloud-banners-layer" aria-live="polite"></div>
 
+      <!-- Scroll / Swipe Hint (fades once glider enters FPP flight) -->
+      <div id="scroll-prompt" class="scroll-prompt" aria-hidden="true">
+        <span class="scroll-prompt-chevron">&#94;</span>
+        <span class="scroll-prompt-text">Scroll to Glide</span>
+      </div>
+
+      <!-- Compact Bottom-Left Stop Indicator Pill -->
+      <div class="stop-pill" id="stop-pill" aria-label="Flight progress">
+        <button type="button" class="stop-pill-restart" id="stop-pill-restart" title="Back to start" aria-label="Back to start">
+          &#8634;
+        </button>
+        <div class="stop-pill-dots" id="stop-pill-dots" role="tablist" aria-label="Jump to cloud-banner stop"></div>
+        <span class="stop-pill-text" id="stop-pill-text">Next: Take flight.</span>
+      </div>
+    </section>
