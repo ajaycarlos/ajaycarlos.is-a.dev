@@ -1181,3 +1181,43 @@ body[data-mode="standard"] .site-header {
   display: block;
 }
 
+/* About Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.about-card,
+.about-meta-card {
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 5px 5px 0 #000000;
+}
+
+.about-card {
+  border-left: 3px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-card p {
+  margin: 0 0 13px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+.about-card p.about-lead {
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
