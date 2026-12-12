@@ -851,3 +851,32 @@ const PROJECTS = [
 
     ctx.restore();
   }
+
+  // =========================================================================
+  // 3D Paper Glider (Sleek Narrow-Wingspan Dart, TPP -> FPP on Scroll)
+  // =========================================================================
+  // Dart paper airplane vertices in local space: +Z nose, +X right wing, +Y up
+  const GLIDER_VERTS = {
+    nose: [0, 0.01, 1.32],
+    tailSpine: [0, 0.032, -0.62],
+    keelBottom: [0, -0.20, -0.46],
+    innerL: [-0.095, 0.078, -0.60],
+    innerR: [0.095, 0.078, -0.60],
+    wingTipL: [-0.50, 0.145, -0.58],
+    wingTipR: [0.50, 0.145, -0.58],
+    wingletFrontL: [-0.34, 0.102, 0.03],
+    wingletFrontR: [0.34, 0.102, 0.03],
+    wingletTopL: [-0.53, 0.225, -0.58],
+    wingletTopR: [0.53, 0.225, -0.58]
+  };
+
+  // Folded paper faces (drawn back-to-front via painter's sort)
+  const GLIDER_FACES = [
+    { pts: ['nose', 'keelBottom', 'tailSpine'], fill: '#0b0b0b', stroke: '#f5f5f5', crease: true },
+    { pts: ['nose', 'tailSpine', 'innerL'], fill: '#121212', stroke: '#f5f5f5' },
+    { pts: ['nose', 'innerR', 'tailSpine'], fill: '#181818', stroke: '#f5f5f5' },
+    { pts: ['nose', 'innerL', 'wingTipL'], fill: '#141414', stroke: '#f5f5f5', wingHatch: -1 },
+    { pts: ['nose', 'wingTipR', 'innerR'], fill: '#1d1d1d', stroke: '#f5f5f5', wingHatch: 1 },
+    { pts: ['wingletFrontL', 'wingTipL', 'wingletTopL'], fill: '#1e1e1e', stroke: '#f5f5f5' },
+    { pts: ['wingletFrontR', 'wingletTopR', 'wingTipR'], fill: '#252525', stroke: '#f5f5f5' }
+  ];
