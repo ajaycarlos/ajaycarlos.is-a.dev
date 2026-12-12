@@ -333,3 +333,61 @@ body:not(.light-theme) .icon-sun { opacity: 0; transform: scale(0); }
   50% { opacity: 1; }
 }
 
+/* ================= 8. AI Chat Interface ================= */
+#ask-carlos-trigger {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-secondary-color);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  visibility: hidden;
+}
+
+/* EDITED: Added this rule to apply the Mojangles font to the 'CARLOSai' text */
+.carlos-ai-font {
+  font-family: 'Mojangles', sans-serif;
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+.carlos-ai-font sup {
+  text-transform: lowercase;
+}
+
+#ai-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 90%;
+  max-width: 600px;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: var(--box-bg-color);
+  backdrop-filter: blur(10px);
+  z-index: 1003;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+body.ai-modal-open #ai-modal {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#ai-modal-close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  color: var(--text-secondary-color);
+  cursor: pointer;
+}
+
