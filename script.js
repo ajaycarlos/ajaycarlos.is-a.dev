@@ -1513,3 +1513,42 @@ const PROJECTS = [
       scrollPrompt.classList.toggle('is-hidden', hasScrolledOnce || cameraZ > 0.04);
     }
   }
+
+  // =========================================================================
+  // Glider Banking, Pitch & Aggressive Banner-Turn Sync
+  // =========================================================================
+  function updateGliderFlightDynamics(velocity, dt) {
+    idleTime += dt;
+    const damp = prefersReducedMotion.matches ? 1 : 1 - Math.exp(-7.5 * dt);
+    smoothVelocity += (velocity - smoothVelocity) * damp;
+
+    // Aggressive banking & yawing toward drifting cloud-banners as glider approaches
+    let bannerTurnBias = 0;
+    for (let i = 0; i < stopTargetCamZs.length; i++) {
+      const dzToStop = stopTargetCamZs[i] - cameraZ;
+      if (dzToStop > -0.85 && dzToStop < 2.35) {
+        const approach = dzToStop >= 0 ? 1 - smoothstep(0.18, 2.35, dzToStop) : 1 - smoothstep(0.10, 0.85, -dzToStop);
+        const side = i === 0 ? -1 : i % 2 === 1 ? 1 : -1;
+        bannerTurnBias += side * approach;
+      }
+    }
+
+    const slope = pathCurveSlope(cameraZ);
+    const speedFactor = clamp(Math.abs(smoothVelocity) / 1.4, 0, 1);
+    const targetRoll = clamp(
+      -slope * 0.42 - bannerTurnBias * 0.48 + Math.sin(idleTime * 1.15) * 0.036 * (1 - speedFactor * 0.45),
+      -0.74,
+      0.74
+    );
+    const targetYaw = clamp(slope * 0.24 + bannerTurnBias * 0.32, -0.44, 0.44);
+    const targetPitch = clamp(
+      -smoothVelocity * 0.052 + Math.sin(idleTime * 1.55) * 0.024,
+      -0.24,
+      0.24
+    );
+
+    const rotDamp = prefersReducedMotion.matches ? 1 : 1 - Math.exp(-7.8 * dt);
+    gliderRoll += (targetRoll - gliderRoll) * rotDamp;
+    gliderYaw += (targetYaw - gliderYaw) * rotDamp;
+    gliderPitch += (targetPitch - gliderPitch) * rotDamp;
+  }
