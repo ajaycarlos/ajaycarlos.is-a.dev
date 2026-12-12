@@ -957,3 +957,56 @@ body[data-mode="standard"] .site-header {
   transform: translate(-1px, -1px);
 }
 
+.project-row-visual {
+  grid-area: visual;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  background: #0a0a0a;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+  transition: border-color 160ms ease, transform 180ms ease;
+}
+
+.project-row-visual:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.project-row-visual--logo {
+  padding: 28px;
+}
+
+.project-row-visual--screenshot {
+  padding: 8px;
+  background: #070707;
+}
+
+.project-row-item[data-project='jotpay'] .project-row-visual--logo {
+  background: #000000;
+}
+
+.project-row-item[data-project='attentionspam'] .project-row-visual--logo {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 52%, #0a0a0a 100%);
+}
+
+.project-row-item[data-project='attentionspam'] .project-visual-img {
+  max-width: 192px;
+  max-height: 192px;
+}
+
+.project-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.project-row-visual--screenshot .project-visual-img {
+  border-radius: 10px;
+}
+
