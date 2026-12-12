@@ -131,3 +131,32 @@ function showKnowledgeBit() {
     }
 }
 
+// ========================
+// 6️⃣ Typewriter Effect (for explanations)
+function typeWriter() {
+    const explanation = currentFact.explanation || '';
+    if (isTyping || !explanation) return;
+
+    const explanationElement = document.getElementById("knowledge-explanation");
+    const askTrigger = document.getElementById('ask-carlos-trigger');
+    explanationElement.innerHTML = '';
+    explanationElement.classList.add('typing');
+    isTyping = true;
+    let i = 0;
+    const speed = 30;
+    function type() {
+        if (i < explanation.length) {
+            explanationElement.innerHTML += explanation.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        } else {
+            explanationElement.classList.remove('typing');
+            isTyping = false;
+            
+            askTrigger.style.visibility = 'visible';
+            askTrigger.style.opacity = '1';
+        }
+    }
+    type();
+}
+
