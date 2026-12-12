@@ -135,3 +135,31 @@ const PROJECTS = [
       }
     ]
   },
+  {
+    id: 'attentionspam',
+    badge: 'A',
+    logo: 'assets/logos/attentionspam.png',
+    visual: 'assets/logos/attentionspam.png',
+    visualType: 'logo',
+    title: 'AttentionSpam',
+    kind: 'Chrome Extension',
+    year: '2026',
+    subtitle: 'YouTube Live Chat Loop Automation',
+    summary:
+      'Chrome extension that loops repeated messages in YouTube Live Chat on long-press with smart anti-spam protection.',
+    highlights: [
+      'Long-press activation directly on YouTube Live Chat Send button.',
+      'Built-in smart anti-spam pacing and protection.',
+      'Lightweight browser extension with zero external dependencies.'
+    ],
+    stack: ['Chrome Extension', 'JavaScript', 'DOM Automation'],
+    ctaLabel: 'View Project',
+    links: [
+      {
+        label: 'GitHub',
+        icon: 'github',
+        href: 'https://github.com/ajaycarlos/AttentionSpam',
+        external: true
+      }
+    ]
+  },
