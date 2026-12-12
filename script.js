@@ -73,3 +73,37 @@ const PROJECTS = [
       }
     ]
   },
+  {
+    id: 'smol',
+    badge: 'S',
+    logo: 'assets/logos/smol.png',
+    visual: 'assets/logos/smol.png',
+    visualType: 'logo',
+    title: 'SMOL',
+    kind: 'Desktop Utility',
+    year: '2026',
+    subtitle: 'Lightweight File Compression Utility',
+    summary:
+      'Lightweight, local-first desktop file-compression utility built with Python 3.8+, PyQt5, Pillow, Ghostscript, and pynput for Linux and Windows.',
+    highlights: [
+      'Local-first image and PDF compression powered by Pillow and Ghostscript.',
+      'Clean PyQt5 desktop UI with fast keyboard-driven workflows via pynput.',
+      'Cross-platform builds for Linux and Windows (published on Microsoft Store).'
+    ],
+    stack: ['Python 3.8+', 'PyQt5', 'Pillow', 'Ghostscript'],
+    ctaLabel: 'View Project',
+    links: [
+      {
+        label: 'GitHub',
+        icon: 'github',
+        href: 'https://github.com/ajaycarlos/smol',
+        external: true
+      },
+      {
+        label: 'Microsoft Store',
+        icon: 'microsoft',
+        href: 'https://apps.microsoft.com/detail/9nwq9l9xzc9q?ocid=webpdpshare',
+        external: true
+      }
+    ]
+  },
