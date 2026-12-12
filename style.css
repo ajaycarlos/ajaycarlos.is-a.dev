@@ -551,3 +551,45 @@ body[data-mode="standard"] .site-header {
   50% { transform: translateY(-4px); }
 }
 
+/* ==========================================================================
+   Bottom-Left Stop Indicator Pill
+   ========================================================================== */
+
+.stop-pill {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 8px;
+  background: rgba(17, 17, 17, 0.94);
+  border: 2px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #000000;
+  max-width: calc(100vw - 44px);
+}
+
+.stop-pill-restart {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex: 0 0 auto;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.stop-pill-restart:hover {
+  background: var(--accent-deep);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
