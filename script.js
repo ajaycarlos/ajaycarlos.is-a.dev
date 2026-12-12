@@ -190,3 +190,30 @@ const PROJECTS = [
       }
     ]
   },
+  {
+    id: 'knowledgebit',
+    badge: 'K',
+    visual: 'assets/screenshots/knowledgebit.png',
+    visualType: 'screenshot',
+    title: 'KnowledgeBit',
+    kind: 'Web App',
+    year: '2025',
+    subtitle: 'Curated Facts & AI Doubt Solver',
+    summary:
+      'Random facts informative page with AI integration to ask doubts.',
+    highlights: [
+      'Interactive random facts explorer with instant refresh and share actions.',
+      'Integrated CARLOS AI modal to ask follow-up questions on any fact.',
+      'Clean dark/light switcher with retro flip clock and starfield backdrop.'
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'AI Integration'],
+    ctaLabel: 'Open Page',
+    links: [
+      {
+        label: 'Open KnowledgeBit',
+        icon: 'external',
+        href: '/knowledgebit.html',
+        external: false
+      }
+    ]
+  },
