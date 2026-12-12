@@ -363,3 +363,68 @@ const PROJECTS = [
   let lastClearedStopIndex = -1;
   let isTouching = false;
   let touchCanUnlock = true;
+
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  // Deterministic pseudo-random generator
+  function mulberry32(seed) {
+    let t = seed >>> 0;
+    return function () {
+      t += 0x6d2b79f5;
+      let r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Sweeping aerial valley flight path
+  function pathCurveX(z) {
+    return 0.88 * Math.sin(z * 0.44) + 0.34 * Math.sin(z * 0.96 + 0.85);
+  }
+
+  function pathCurveSlope(z) {
+    return 0.88 * 0.44 * Math.cos(z * 0.44) + 0.34 * 0.96 * Math.cos(z * 0.96 + 0.85);
+  }
+
+  // Soft valley floor elevation (dips gently in center, rises along canyon flanks)
+  function valleyElevation(lateralX, z) {
+    const absX = Math.abs(lateralX);
+    const walls = Math.pow(absX * 0.42, 1.65) * 0.52;
+    const undulation = 0.08 * Math.sin(z * 0.9 + lateralX * 0.8) + 0.045 * Math.cos(z * 1.9 - lateralX * 1.3);
+    return -0.68 + walls + undulation;
+  }
+
+  // Project a 3D world point (relative to curving valley path) into 2D viewport coordinates
+  function projectWorldPoint(worldX, worldY, worldZ, camZ, rollRad, pitchRad) {
+    const dz = worldZ - camZ;
+    if (dz <= 0.06 || dz > 6.8) return null;
+
+    const tangentCurve = (pathCurveX(worldZ) - pathCurveX(camZ) - pathCurveSlope(camZ) * dz) * 1.05;
+    const rx = worldX + tangentCurve;
+    const ry = worldY;
+
+    // Apply subtle camera pitch & bank roll around optical axis
+    const p = FOCAL_DIST / dz;
+    const baseScreenX = rx * p * (viewWidth * 0.36);
+    const baseScreenY = (-ry * p + pitchRad * 0.55) * (viewHeight * 0.52);
+
+    const cosR = Math.cos(rollRad);
+    const sinR = Math.sin(rollRad);
+    const rotX = baseScreenX * cosR - baseScreenY * sinR;
+    const rotY = baseScreenX * sinR + baseScreenY * cosR;
+
+    const horizonY = viewHeight * 0.36;
+    return {
+      x: viewWidth * 0.5 + rotX,
+      y: horizonY + rotY,
+      scale: p,
+      dz
+    };
+  }
