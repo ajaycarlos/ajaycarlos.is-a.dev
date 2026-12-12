@@ -255,3 +255,35 @@ function startAnimations() {
 }
 
 
+// ========================
+// 9️⃣ Share Functionality
+async function shareFact() {
+    const factTextElement = document.getElementById("knowledge-bit-text");
+    const shareText = `Check out this fact from The C.A.R.L.O.S Project:\n\n"${factTextElement.innerText}"\n\nwww.thecarlos.in`;
+    const shareData = {
+        title: 'A Fact from The C.A.R.L.O.S Project',
+        text: `"${factTextElement.innerText}"`,
+        url: 'https://www.thecarlos.in'
+    };
+    if (navigator.share) {
+        try {
+            await navigator.share(shareData);
+        } catch (err) {
+            console.error('Share failed:', err);
+        }
+    } else {
+        try {
+            await navigator.clipboard.writeText(shareText);
+            const shareButton = document.getElementById('share-button');
+            const originalIcon = shareButton.innerHTML;
+            shareButton.innerHTML = 'Copied!';
+            setTimeout(() => {
+                shareButton.innerHTML = originalIcon;
+            }, 1500);
+        } catch (err) {
+            console.error('Failed to copy text: ', err);
+        }
+    }
+}
+
+
