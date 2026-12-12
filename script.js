@@ -689,3 +689,70 @@ const PROJECTS = [
 
     ctx.restore();
   }
+
+  function drawValleyContours(camRoll, camPitch) {
+    // Topographic contour lines flowing underneath the glider to convey altitude & speed
+    const latLines = [-2.2, -1.65, -1.15, -0.72, -0.35, 0, 0.35, 0.72, 1.15, 1.65, 2.2];
+    const minDz = 0.14;
+    const maxDz = 5.4;
+    const steps = 32;
+
+    ctx.save();
+    ctx.lineCap = 'round';
+
+    // Longitudinal topographic valley ridges flowing toward the camera
+    latLines.forEach((lx) => {
+      const isCenterStream = lx === 0;
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const dz = minDz * Math.pow(maxDz / minDz, t);
+        const wz = cameraZ + dz;
+        const wy = valleyElevation(lx, wz);
+        const p = projectWorldPoint(lx, wy, wz, cameraZ, camRoll, camPitch);
+        if (p) pts.push(p);
+      }
+
+      for (let i = 0; i < pts.length - 1; i++) {
+        const alpha = depthAlpha(pts[i].dz, maxDz) * (isCenterStream ? 0.32 : 0.18);
+        if (alpha <= 0.01) continue;
+        ctx.strokeStyle = isCenterStream
+          ? `rgba(245, 245, 245, ${alpha.toFixed(3)})`
+          : `rgba(235, 235, 235, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.7, Math.min(1.75, pts[i].scale * 1.12));
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+        ctx.stroke();
+      }
+    });
+
+    // Cross-valley topographic contour waves rushing underneath
+    const contourStep = 0.42;
+    const firstContourZ = Math.floor((cameraZ + 0.16) / contourStep) * contourStep;
+    for (let wz = firstContourZ; wz < cameraZ + maxDz; wz += contourStep) {
+      const dz = wz - cameraZ;
+      if (dz <= 0.12) continue;
+      const alpha = depthAlpha(dz, maxDz) * 0.28;
+      if (alpha <= 0.015) continue;
+
+      ctx.strokeStyle = `rgba(235, 235, 235, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = Math.max(0.75, Math.min(2.0, (FOCAL_DIST / dz) * 1.35));
+      ctx.beginPath();
+      let started = false;
+      for (let lx = -2.4; lx <= 2.41; lx += 0.24) {
+        const wy = valleyElevation(lx, wz);
+        const p = projectWorldPoint(lx, wy, wz, cameraZ, camRoll, camPitch);
+        if (!p) continue;
+        if (!started) {
+          ctx.moveTo(p.x, p.y);
+          started = true;
+        } else {
+          ctx.lineTo(p.x, p.y);
+        }
+      }
+      if (started) ctx.stroke();
+    }
+
+    ctx.restore();
+  }
