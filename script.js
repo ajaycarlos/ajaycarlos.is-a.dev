@@ -2045,3 +2045,31 @@ const PROJECTS = [
       { passive: true }
     );
   }
+
+  // Keyboard Navigation (cleanly steps cloud-banner to cloud-banner)
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) {
+      closeProjectModal();
+      return;
+    }
+
+    if (activeMode !== 'experience' || (modal && !modal.hidden)) return;
+    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      stepStop(1);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'w' || e.key === 'W') {
+      e.preventDefault();
+      stepStop(-1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      jumpToPosition(0, -1);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    if (activeMode === 'standard') setActiveNav(activeNavSection);
+  });
+
