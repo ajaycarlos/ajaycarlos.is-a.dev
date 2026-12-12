@@ -1746,3 +1746,115 @@ const PROJECTS = [
       lastTriggerEl.focus();
     }
   }
+
+  // =========================================================================
+  // Mode Switcher (Experience <-> Standard)
+  // =========================================================================
+  function setMode(mode, options = {}) {
+    activeMode = mode === 'standard' ? 'standard' : 'experience';
+    body.setAttribute('data-mode', activeMode);
+
+    if (experienceView) experienceView.hidden = activeMode !== 'experience';
+    if (standardView) standardView.hidden = activeMode !== 'standard';
+
+    toggleExperienceBtn?.classList.toggle('is-active', activeMode === 'experience');
+    toggleExperienceBtn?.setAttribute('aria-pressed', String(activeMode === 'experience'));
+    toggleStandardBtn?.classList.toggle('is-active', activeMode === 'standard');
+    toggleStandardBtn?.setAttribute('aria-pressed', String(activeMode === 'standard'));
+
+    setActiveNav(activeMode === 'standard' ? options.scrollTo : null);
+
+    if (activeMode === 'experience') {
+      resizeCanvas();
+      if (!options.skipHash) history.replaceState(null, '', '#experience');
+    } else {
+      if (options.scrollTo) {
+        const targetEl = document.getElementById(options.scrollTo);
+        if (targetEl) {
+          requestAnimationFrame(() =>
+            targetEl.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' })
+          );
+        }
+        if (!options.skipHash) history.replaceState(null, '', `#${options.scrollTo}`);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (!options.skipHash) history.replaceState(null, '', '#standard');
+      }
+    }
+  }
+
+  function setActiveNav(sectionId) {
+    activeNavSection = sectionId || null;
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', activeMode === 'standard' && link.dataset.nav === activeNavSection);
+    });
+
+    if (!navIndicator) return;
+    if (activeMode !== 'standard' || !activeNavSection) {
+      navIndicator.classList.remove('is-visible');
+      return;
+    }
+
+    const activeLink = navLinks.find((link) => link.dataset.nav === activeNavSection);
+    if (!activeLink) {
+      navIndicator.classList.remove('is-visible');
+      return;
+    }
+
+    navIndicator.style.width = `${activeLink.offsetWidth}px`;
+    navIndicator.style.transform = `translate3d(${activeLink.offsetLeft}px, 0, 0)`;
+    navIndicator.classList.add('is-visible');
+  }
+
+  function syncNavToScroll() {
+    if (activeMode !== 'standard') {
+      setActiveNav(null);
+      return;
+    }
+
+    const sections = navLinks
+      .map((link) => document.getElementById(link.dataset.nav))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+      setActiveNav(sections[sections.length - 1].id);
+      return;
+    }
+
+    const headerH = siteHeader ? siteHeader.offsetHeight : 72;
+    const triggerY = window.scrollY + headerH + Math.min(180, window.innerHeight * 0.25);
+    let currentId = null;
+
+    for (let i = 0; i < sections.length; i++) {
+      const sectionTop = sections[i].getBoundingClientRect().top + window.scrollY;
+      if (sectionTop <= triggerY) {
+        currentId = sections[i].id;
+      }
+    }
+
+    setActiveNav(currentId);
+  }
+
+  let scrollNavRaf = 0;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (activeMode !== 'standard' || scrollNavRaf) return;
+      scrollNavRaf = requestAnimationFrame(() => {
+        scrollNavRaf = 0;
+        syncNavToScroll();
+      });
+    },
+    { passive: true }
+  );
+
+  function resizeCanvas() {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    viewWidth = window.innerWidth;
+    viewHeight = window.innerHeight;
+    canvas.width = Math.round(viewWidth * dpr);
+    canvas.height = Math.round(viewHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
