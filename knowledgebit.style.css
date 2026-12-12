@@ -445,3 +445,30 @@ body.ai-modal-open #ai-modal {
 }
 
 
+/* ================= 9. Action Buttons & Footer ================= */
+#refresh-button, #share-button {
+  color: var(--text-secondary-color);
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+#refresh-button {
+  font-size: 28px;
+  margin-left: 20px;
+}
+#share-button {
+  font-size: 24px;
+  margin-left: 15px;
+  transform: rotate(-20deg);
+}
+#refresh-button:hover, #share-button:hover {
+  color: var(--text-color);
+}
+#refresh-button:hover { transform: rotate(360deg); }
+#share-button:hover { transform: scale(1.2) rotate(0deg); }
+
+
+#knowledge-box:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px var(--box-shadow-color);
+}
+
