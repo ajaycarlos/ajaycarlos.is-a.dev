@@ -880,3 +880,56 @@ const PROJECTS = [
     { pts: ['wingletFrontL', 'wingTipL', 'wingletTopL'], fill: '#1e1e1e', stroke: '#f5f5f5' },
     { pts: ['wingletFrontR', 'wingletTopR', 'wingTipR'], fill: '#252525', stroke: '#f5f5f5' }
   ];
+
+  function rotateVec3(v, pitch, yaw, roll) {
+    let [x, y, z] = v;
+
+    // Roll around Z
+    const cr = Math.cos(roll);
+    const sr = Math.sin(roll);
+    const xr = x * cr - y * sr;
+    const yr = x * sr + y * cr;
+    x = xr;
+    y = yr;
+
+    // Pitch around X
+    const cp = Math.cos(pitch);
+    const sp = Math.sin(pitch);
+    const yp = y * cp - z * sp;
+    const zp = y * sp + z * cp;
+    y = yp;
+    z = zp;
+
+    // Yaw around Y
+    const cy = Math.cos(yaw);
+    const sy = Math.sin(yaw);
+    const xy = x * cy + z * sy;
+    const zy = -x * sy + z * cy;
+    x = xy;
+    z = zy;
+
+    return [x, y, z];
+  }
+
+  // Clip 3D polygon against near plane z >= nearZ so FPP wing edges sweep cleanly off-screen
+  function clipPolyNear(poly, nearZ) {
+    if (!poly.length) return [];
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const cur = poly[i];
+      const prev = poly[(i + poly.length - 1) % poly.length];
+      const curIn = cur[2] >= nearZ;
+      const prevIn = prev[2] >= nearZ;
+
+      if (curIn !== prevIn) {
+        const t = (nearZ - prev[2]) / (cur[2] - prev[2]);
+        out.push([
+          prev[0] + (cur[0] - prev[0]) * t,
+          prev[1] + (cur[1] - prev[1]) * t,
+          nearZ
+        ]);
+      }
+      if (curIn) out.push(cur);
+    }
+    return out;
+  }
