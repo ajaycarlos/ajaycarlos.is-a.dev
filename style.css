@@ -593,3 +593,54 @@ body[data-mode="standard"] .site-header {
   border-color: var(--accent);
 }
 
+.stop-pill-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.stop-pill-dots::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 50%;
+  height: 1.5px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--ink-muted) 0 4px,
+    transparent 4px 8px
+  );
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.stop-dot {
+  position: relative;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--ink-muted);
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.stop-dot:hover {
+  border-color: var(--ink);
+  transform: scale(1.2);
+}
+
+.stop-dot.is-visited {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.stop-dot.is-current {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 3px rgba(245, 245, 245, 0.24);
+}
+
