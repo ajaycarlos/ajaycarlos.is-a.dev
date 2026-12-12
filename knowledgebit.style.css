@@ -1,0 +1,25 @@
+/* ================= 1. THEME DEFINITIONS (CSS Variables) ================= */
+:root {
+  --bg-color: #000;
+  --text-color: #fff;
+  --text-secondary-color: #aaa;
+  --text-tertiary-color: #ccc;
+  --box-bg-color: rgba(255, 255, 255, 0.08);
+  --box-shadow-color: rgba(255, 255, 255, 0.2);
+  --star-color: #FFF;
+  --sidebar-bg-color: rgba(10, 10, 10, 0.9);
+  --sidebar-border-color: #333;
+}
+
+body.light-theme {
+  --bg-color: #f0f2f5;
+  --text-color: #1c1e21;
+  --text-secondary-color: #65676b;
+  --text-tertiary-color: #333;
+  --box-bg-color: rgba(0, 0, 0, 0.05);
+  --box-shadow-color: rgba(0, 0, 0, 0.1);
+  --star-color: #333;
+  --sidebar-bg-color: rgba(255, 255, 255, 0.9);
+  --sidebar-border-color: #ddd;
+}
+
