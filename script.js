@@ -244,3 +244,45 @@ const PROJECTS = [
     ]
   }
 ];
+
+(function initPortfolio() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // DOM References
+  const body = document.body;
+  const experienceView = document.getElementById('experience-view');
+  const standardView = document.getElementById('standard-view');
+  const toggleExperienceBtn = document.getElementById('toggle-experience');
+  const toggleStandardBtn = document.getElementById('toggle-standard');
+  const brandHome = document.getElementById('brand-home');
+  const stdToExperienceBtn = document.getElementById('std-to-experience');
+  const backToTopBtn = document.getElementById('back-to-top');
+  const siteHeader = document.querySelector('.site-header');
+  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
+  const navIndicator = document.getElementById('nav-indicator');
+  let activeNavSection = null;
+
+  // Experience Mode DOM
+  const canvas = document.getElementById('sky-canvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const bannersLayer = document.getElementById('cloud-banners-layer');
+  const scrollPrompt = document.getElementById('scroll-prompt');
+  const stopPillDots = document.getElementById('stop-pill-dots');
+  const stopPillText = document.getElementById('stop-pill-text');
+  const stopPillRestart = document.getElementById('stop-pill-restart');
+
+  // Standard Mode DOM
+  const standardProjectList = document.getElementById('standard-project-list');
+
+  // Project Modal DOM
+  const modal = document.getElementById('project-modal');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modalClose = document.getElementById('modal-close');
+  const modalKicker = document.getElementById('modal-kicker');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSubtitle = document.getElementById('modal-subtitle');
+  const modalSummary = document.getElementById('modal-summary');
+  const modalHighlights = document.getElementById('modal-highlights');
+  const modalTags = document.getElementById('modal-tags');
+  const modalActions = document.getElementById('modal-actions');
+
