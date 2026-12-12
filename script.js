@@ -1186,3 +1186,43 @@ const PROJECTS = [
     });
     return img;
   }
+
+  // =========================================================================
+  // Dynamic 3D-Projected Drifting Cloud-Banners (Left/Right of Flight Line)
+  // =========================================================================
+  const bannerNodes = [];
+
+  function createCloudSvgBackdrop() {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'cloud-banner-svg');
+    svg.setAttribute('viewBox', '0 0 510 265');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+
+    // Billowing hand-drawn cloud outline around banner body
+    const cloudPath = document.createElementNS(SVG_NS, 'path');
+    cloudPath.setAttribute('class', 'cloud-banner-fill');
+    cloudPath.setAttribute(
+      'd',
+      'M58 214 C24 214, 10 186, 24 162 C6 138, 18 96, 48 86 C42 48, 78 20, 122 30 C148 8, 204 6, 232 28 C264 10, 324 12, 354 36 C394 24, 444 46, 448 86 C484 96, 496 142, 474 170 C486 196, 464 218, 430 214 C394 228, 338 228, 304 216 C262 232, 198 232, 162 216 C126 228, 86 226, 58 214 Z'
+    );
+
+    // Inner sketchy hand-drawn ink puff lines
+    const sketchPath = document.createElementNS(SVG_NS, 'path');
+    sketchPath.setAttribute('class', 'cloud-banner-sketch');
+    sketchPath.setAttribute(
+      'd',
+      'M66 36 C96 22, 134 26, 152 38 M356 44 C394 34, 430 50, 440 74 M44 202 C92 216, 148 212, 182 204 M318 208 C362 216, 410 214, 442 200'
+    );
+
+    // Trailing wind-ribbon wisps on edges
+    const wispPath = document.createElementNS(SVG_NS, 'path');
+    wispPath.setAttribute('class', 'cloud-banner-wisp');
+    wispPath.setAttribute(
+      'd',
+      'M-18 118 Q 8 110, 26 116 M-8 140 Q 12 136, 24 142 M482 112 Q 504 106, 524 114 M478 134 Q 498 132, 514 138'
+    );
+
+    svg.append(cloudPath, sketchPath, wispPath);
+    return svg;
+  }
