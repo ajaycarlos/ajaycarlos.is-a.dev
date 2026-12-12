@@ -1010,3 +1010,43 @@ body[data-mode="standard"] .site-header {
   border-radius: 10px;
 }
 
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.std-project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 5px 5px 0 #000000;
+  transition: border-color 140ms ease, transform 140ms ease, background-color 140ms ease;
+}
+
+.std-project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background-color 140ms ease;
+}
+
+.std-project-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-elevated);
+  transform: translate(-2px, -2px);
+}
+
+.std-project-card:hover::before {
+  background: var(--accent);
+}
+
