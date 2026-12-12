@@ -24,3 +24,19 @@ async function loadKnowledgeBits() {
     }
 }
 
+// ========================
+// 3️⃣ localStorage Helper Functions
+function getSeenFacts() {
+    const seen = localStorage.getItem('carlosSeenFacts');
+    return seen ? JSON.parse(seen) : [];
+}
+
+function addSeenFact(index) {
+    let seen = getSeenFacts();
+    if (!seen.includes(index)) {
+        seen.push(index);
+        localStorage.setItem('carlosSeenFacts', JSON.stringify(seen));
+    }
+}
+
+
