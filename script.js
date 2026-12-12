@@ -933,3 +933,160 @@ const PROJECTS = [
     }
     return out;
   }
+
+  function drawPaperGlider(tppBlend, nowSec) {
+    // Camera eye glides smoothly from TPP (behind & slightly above-left showing sleek dart glider)
+    // into FPP (tucked right behind the spine looking past the narrow swept wings and sharp dart nose)
+    const eyeX = -0.26 * tppBlend;
+    const eyeY = 0.56 * tppBlend + 0.25 * (1 - tppBlend);
+    const eyeZ = -2.56 * tppBlend - 0.34 * (1 - tppBlend);
+
+    // Subtle camera pitch down in TPP so full glider floats cleanly in frame, leveling in FPP
+    const camPitch = -0.15 * tppBlend + gliderPitch * 0.38 * (1 - tppBlend);
+    const bobY = prefersReducedMotion.matches ? 0 : Math.sin(nowSec * 1.9) * (0.022 * tppBlend + 0.008 * (1 - tppBlend));
+
+    // In TPP add a natural 3/4 presentation yaw so full sleek paper dart silhouette pops
+    const modelYaw = gliderYaw + 0.44 * tppBlend;
+    const modelPitch = gliderPitch - 0.03 * tppBlend;
+    const modelRoll = gliderRoll - 0.18 * tppBlend;
+
+    const gliderFocal = Math.min(viewWidth, viewHeight * 1.32) * (0.58 * tppBlend + 0.78 * (1 - tppBlend));
+    const centerScreenX = viewWidth * 0.5;
+    const centerScreenY = viewHeight * (0.47 * tppBlend + 0.61 * (1 - tppBlend));
+
+    function toViewSpace(v) {
+      const r = rotateVec3(v, modelPitch, modelYaw, modelRoll);
+      const vx = r[0] - eyeX;
+      const vy = r[1] + bobY - eyeY;
+      const vz = r[2] - eyeZ;
+
+      // Apply camera pitch rotation around X
+      const cp = Math.cos(-camPitch);
+      const sp = Math.sin(-camPitch);
+      return [vx, vy * cp - vz * sp, vy * sp + vz * cp];
+    }
+
+    function projectViewPt(pv) {
+      return [
+        centerScreenX + (pv[0] / pv[2]) * gliderFocal,
+        centerScreenY - (pv[1] / pv[2]) * gliderFocal
+      ];
+    }
+
+    // Transform all vertices once
+    const viewVerts = {};
+    Object.keys(GLIDER_VERTS).forEach((k) => {
+      viewVerts[k] = toViewSpace(GLIDER_VERTS[k]);
+    });
+
+    // Draw trailing wingtip wind wisps behind the glider (strongest in TPP, subtle in FPP)
+    const tipL = viewVerts.wingletTopL;
+    const tipR = viewVerts.wingletTopR;
+    ctx.save();
+    ctx.lineCap = 'round';
+    [tipL, tipR].forEach((tip, idx) => {
+      const side = idx === 0 ? -1 : 1;
+      const trailPts = [];
+      for (let s = 0; s <= 10; s++) {
+        const t = s / 10;
+        const p = [
+          tip[0] - side * t * 0.04 + Math.sin(nowSec * 3.5 + t * 5 + idx) * 0.014 * t,
+          tip[1] - t * 0.02 + Math.cos(nowSec * 2.8 + t * 4) * 0.01 * t,
+          tip[2] - t * 0.72
+        ];
+        if (p[2] > 0.10) trailPts.push(projectViewPt(p));
+      }
+      for (let i = 0; i < trailPts.length - 1; i++) {
+        const a = (1 - i / trailPts.length) * (0.40 * tppBlend + 0.22 * (1 - tppBlend));
+        ctx.strokeStyle = `rgba(245, 245, 245, ${a.toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.8, 2.0 * (1 - i / trailPts.length));
+        ctx.beginPath();
+        ctx.moveTo(trailPts[i][0], trailPts[i][1]);
+        ctx.lineTo(trailPts[i + 1][0], trailPts[i + 1][1]);
+        ctx.stroke();
+      }
+    });
+
+    // Prepare & depth-sort glider folded panels
+    const preparedFaces = GLIDER_FACES.map((face) => {
+      const worldPts = face.pts.map((name) => viewVerts[name]);
+      const clipped = clipPolyNear(worldPts, 0.08);
+      if (clipped.length < 3) return null;
+      const avgZ = clipped.reduce((acc, p) => acc + p[2], 0) / clipped.length;
+      const screenPts = clipped.map(projectViewPt);
+      return { face, avgZ, screenPts };
+    }).filter(Boolean);
+
+    preparedFaces.sort((a, b) => b.avgZ - a.avgZ);
+
+    // Draw folded paper faces with crisp hand-drawn ink edges & paper crease shading
+    ctx.lineJoin = 'round';
+    preparedFaces.forEach(({ face, screenPts }) => {
+      ctx.beginPath();
+      ctx.moveTo(screenPts[0][0], screenPts[0][1]);
+      for (let i = 1; i < screenPts.length; i++) {
+        ctx.lineTo(screenPts[i][0], screenPts[i][1]);
+      }
+      ctx.closePath();
+
+      ctx.fillStyle = face.fill;
+      ctx.fill();
+
+      ctx.strokeStyle = face.stroke;
+      ctx.lineWidth = 2.1 * (0.85 * tppBlend + 1.05 * (1 - tppBlend));
+      ctx.stroke();
+
+      // Subtle paper fold hatching lines along the wings
+      if (face.wingHatch && screenPts.length >= 3) {
+        const pNose = screenPts[0];
+        const pInner = face.wingHatch < 0 ? screenPts[1] : screenPts[2];
+        const pOuter = face.wingHatch < 0 ? screenPts[2] : screenPts[1];
+        const midEdgeX = (pInner[0] + pOuter[0]) * 0.5;
+        const midEdgeY = (pInner[1] + pOuter[1]) * 0.5;
+
+        ctx.strokeStyle = 'rgba(245, 245, 245, 0.22)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(
+          pNose[0] + (midEdgeX - pNose[0]) * 0.38,
+          pNose[1] + (midEdgeY - pNose[1]) * 0.38
+        );
+        ctx.lineTo(
+          pNose[0] + (midEdgeX - pNose[0]) * 0.86,
+          pNose[1] + (midEdgeY - pNose[1]) * 0.86
+        );
+        ctx.stroke();
+      }
+    });
+
+    // Crisp central paper spine highlight line running to the nose
+    const spineA = viewVerts.tailSpine;
+    const spineB = viewVerts.nose;
+    const clippedSpine = clipPolyNear([spineA, spineB], 0.08);
+    if (clippedSpine.length >= 2) {
+      const s0 = projectViewPt(clippedSpine[0]);
+      const s1 = projectViewPt(clippedSpine[1]);
+      ctx.strokeStyle = 'rgba(245, 245, 245, 0.85)';
+      ctx.lineWidth = 1.45;
+      ctx.beginPath();
+      ctx.moveTo(s0[0], s0[1]);
+      ctx.lineTo(s1[0], s1[1]);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function renderSkyCanvas(nowSec) {
+    if (!ctx || !canvas) return;
+    const horizonY = viewHeight * 0.36;
+    const tppBlend = 1 - smoothstep(0.02, 0.72, cameraZ);
+    const camXOffset = pathCurveSlope(cameraZ);
+    const worldRoll = gliderRoll * (0.44 + 0.34 * (1 - tppBlend));
+    const worldPitch = gliderPitch * (0.48 * (1 - tppBlend));
+
+    drawSkyAndMountains(horizonY, camXOffset, worldRoll, worldPitch, nowSec);
+    drawValleyContours(worldRoll, worldPitch);
+    drawWindCurrentsAndClouds(worldRoll, worldPitch, nowSec);
+    drawPaperGlider(tppBlend, nowSec);
+  }
