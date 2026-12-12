@@ -1050,3 +1050,53 @@ body[data-mode="standard"] .site-header {
   background: var(--accent);
 }
 
+.std-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.project-logo-wrap {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+
+.project-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.std-card-meta-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.std-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.std-card-year {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
