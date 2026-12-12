@@ -163,3 +163,30 @@ const PROJECTS = [
       }
     ]
   },
+  {
+    id: 'cartoonotime',
+    badge: 'C',
+    visual: 'assets/screenshots/cartoonotime.png',
+    visualType: 'screenshot',
+    title: 'cartoonotime',
+    kind: 'AI Video Pipeline',
+    year: '2026',
+    subtitle: 'Automated Long-Form to YouTube Shorts Pipeline',
+    summary:
+      'Automated pipeline using Gemini AI to slice long-form videos, add hooks and rapid captions, and schedule YouTube Shorts.',
+    highlights: [
+      'Uses Gemini AI to detect high-retention moments and slice long-form clips.',
+      'Automatically overlays audio hooks and bakes stylized rapid captions.',
+      'End-to-end automated scheduling and upload to YouTube Shorts.'
+    ],
+    stack: ['Python', 'Gemini AI', 'FFmpeg', 'YouTube API'],
+    ctaLabel: 'View Project',
+    links: [
+      {
+        label: 'GitHub',
+        icon: 'github',
+        href: 'https://github.com/ajaycarlos/cartoonotime',
+        external: true
+      }
+    ]
+  },
