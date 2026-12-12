@@ -391,3 +391,57 @@ body.ai-modal-open #ai-modal {
   cursor: pointer;
 }
 
+#ai-chat-form {
+  display: flex;
+  align-items: center;
+}
+
+#ai-chat-input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--text-secondary-color);
+  color: var(--text-color);
+  font-size: 14px;
+  padding: 5px;
+}
+#ai-chat-input:focus {
+  outline: none;
+  border-bottom-color: var(--text-color);
+}
+
+#ai-chat-form button {
+  background: none;
+  border: none;
+  color: var(--text-secondary-color);
+  font-size: 20px;
+  cursor: pointer;
+  margin-left: 10px;
+  transform: rotate(-20deg);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+#ai-chat-form button:hover {
+  color: var(--text-color);
+  transform: scale(1.2) rotate(0deg);
+}
+
+#ai-response-area {
+  margin-top: 15px;
+  text-align: left;
+  font-style: italic;
+  color: var(--text-tertiary-color);
+  min-height: 80px;
+  position: relative;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.flying-star {
+  position: fixed;
+  background-color: var(--star-color);
+  border-radius: 50%;
+  z-index: 1004;
+  pointer-events: none;
+}
+
+
