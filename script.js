@@ -107,3 +107,31 @@ const PROJECTS = [
       }
     ]
   },
+  {
+    id: 'nethrlink',
+    badge: 'N',
+    logo: 'assets/logos/nethrlink.png',
+    visual: 'assets/logos/nethrlink.png',
+    visualType: 'logo',
+    title: 'NethrLink',
+    kind: 'Cross-Device Portal',
+    year: '2026',
+    subtitle: 'Unified PC & Android Cursor + Keyboard Workspace',
+    summary:
+      'Cross-device cursor and keyboard portal connecting PC (Linux/Windows) with Android devices over USB (ADB) and Wi-Fi.',
+    highlights: [
+      'Seamless cursor and keyboard sharing across Linux / Windows PCs and multiple Android devices.',
+      'Works over USB (ADB) and wireless LAN via mDNS discovery + encrypted TCP/UDP.',
+      'Engineered for low-latency continuous multi-device control.'
+    ],
+    stack: ['Linux / Windows', 'Android', 'ADB', 'mDNS / TCP-UDP'],
+    ctaLabel: 'View Project',
+    links: [
+      {
+        label: 'GitHub',
+        icon: 'github',
+        href: 'https://github.com/ajaycarlos/NethrLink',
+        external: true
+      }
+    ]
+  },
