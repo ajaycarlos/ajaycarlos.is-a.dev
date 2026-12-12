@@ -408,3 +408,36 @@ body[data-mode="standard"] .site-header {
   background: transparent;
 }
 
+.sign-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.56rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.sign-subtitle {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sign-desc {
+  margin: 0 0 14px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.sign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
