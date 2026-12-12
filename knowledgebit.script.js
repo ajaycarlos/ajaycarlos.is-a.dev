@@ -160,3 +160,25 @@ function typeWriter() {
     type();
 }
 
+// ========================
+// 7️⃣ AI Typewriter
+function typewriterForAi(text, responseArea, onComplete) {
+    let i = 0;
+    const speed = 30;
+    responseArea.innerHTML = '';
+    responseArea.classList.add('typing');
+
+    function type() {
+        if (i < text.length) {
+            responseArea.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        } else {
+            responseArea.classList.remove('typing');
+            if (onComplete) onComplete();
+        }
+    }
+    type();
+}
+
+
