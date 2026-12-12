@@ -1435,3 +1435,81 @@ const PROJECTS = [
       jumpToPosition(0, -1);
     }
   }
+
+  // =========================================================================
+  // Bottom-Left Stop Pill (Dots + Dynamic "Next: Stop X of N" Text)
+  // =========================================================================
+  let dotButtons = [];
+
+  function buildStopPill() {
+    if (!stopPillDots) return;
+    stopPillDots.innerHTML = '';
+    dotButtons = [];
+
+    const labels = [
+      'Launch view (TPP)',
+      ...FLIGHT_STOPS.map((s) => s.title)
+    ];
+    const targetPositions = [0, ...stopTargetCamZs];
+
+    labels.forEach((label, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stop-dot';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+      btn.addEventListener('click', () => {
+        jumpToPosition(targetPositions[idx], idx === 0 ? -1 : idx - 1);
+      });
+      stopPillDots.appendChild(btn);
+      dotButtons.push(btn);
+    });
+  }
+
+  function updateStopPill() {
+    if (!stopPillText) return;
+
+    let currentDot = 0;
+    let statusLabel = `Next: ${FLIGHT_STOPS[0]?.title || 'Take flight.'}`;
+
+    if (cameraZ >= MAX_CAM_Z - 0.22) {
+      currentDot = totalStops;
+      statusLabel = 'End of flight';
+    } else {
+      let matchedStop = -1;
+      let nextStop = -1;
+
+      for (let i = 0; i < stopTargetCamZs.length; i++) {
+        const stopCamZ = stopTargetCamZs[i];
+        if (Math.abs(cameraZ - stopCamZ) <= 0.30) {
+          matchedStop = i;
+          break;
+        }
+        if (cameraZ < stopCamZ - 0.30 && nextStop === -1) {
+          nextStop = i;
+        }
+      }
+
+      if (matchedStop !== -1) {
+        currentDot = matchedStop + 1;
+        statusLabel = FLIGHT_STOPS[matchedStop].title;
+      } else if (nextStop !== -1) {
+        currentDot = nextStop;
+        statusLabel = `Next: ${FLIGHT_STOPS[nextStop].title}`;
+      } else {
+        currentDot = totalStops;
+        statusLabel = 'End of flight ahead';
+      }
+    }
+
+    stopPillText.textContent = statusLabel;
+
+    dotButtons.forEach((dot, idx) => {
+      dot.classList.toggle('is-current', idx === currentDot);
+      dot.classList.toggle('is-visited', idx < currentDot);
+    });
+
+    if (scrollPrompt) {
+      scrollPrompt.classList.toggle('is-hidden', hasScrolledOnce || cameraZ > 0.04);
+    }
+  }
