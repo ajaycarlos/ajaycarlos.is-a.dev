@@ -1858,3 +1858,38 @@ const PROJECTS = [
     canvas.height = Math.round(viewHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+
+  // =========================================================================
+  // Input Listeners (Wheel, Touch Swipe, Keyboard, Mode Toggle, Modal)
+  // =========================================================================
+  toggleExperienceBtn?.addEventListener('click', () => setMode('experience'));
+  toggleStandardBtn?.addEventListener('click', () => setMode('standard'));
+  stdToExperienceBtn?.addEventListener('click', () => setMode('experience'));
+  backToTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
+  });
+
+  brandHome?.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (activeMode === 'experience') {
+      jumpToPosition(0, -1);
+    } else {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#standard');
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      setMode('standard', { scrollTo: link.dataset.nav });
+    });
+  });
+
+  stopPillRestart?.addEventListener('click', () => {
+    jumpToPosition(0, -1);
+  });
+
+  modalBackdrop?.addEventListener('click', closeProjectModal);
+  modalClose?.addEventListener('click', closeProjectModal);
+
