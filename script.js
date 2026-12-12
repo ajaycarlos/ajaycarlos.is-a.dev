@@ -428,3 +428,63 @@ const PROJECTS = [
       dz
     };
   }
+
+  // =========================================================================
+  // Aerial Scenery Generation (Wind Ribbons, Streamlines, 3D Clouds, Stars)
+  // =========================================================================
+  const rand = mulberry32(20261213);
+  const maxWorldZ = END_BANNER_Z + 4.5;
+
+  const STARS = Array.from({ length: 42 }, () => ({
+    nx: rand(),
+    ny: 0.03 + rand() * 0.29,
+    r: 0.65 + rand() * 1.05,
+    alpha: 0.16 + rand() * 0.36,
+    phase: rand() * Math.PI * 2
+  }));
+
+  const HORIZON_CLOUDS = [
+    { nx: 0.16, ny: 0.17, scale: 0.78, speed: 0.0022 },
+    { nx: 0.48, ny: 0.13, scale: 1.02, speed: 0.0015 },
+    { nx: 0.82, ny: 0.19, scale: 0.72, speed: 0.0019 }
+  ];
+
+  // Sweeping 3D wind current / updraft ribbons along the flight corridor
+  const WIND_RIBBONS = [];
+  for (let z = 0.65; z < maxWorldZ; z += 0.62) {
+    const side = rand() > 0.5 ? 1 : -1;
+    WIND_RIBBONS.push({
+      zStart: z,
+      length: 1.45 + rand() * 1.0,
+      xBase: side * (0.32 + rand() * 0.95),
+      yBase: -0.08 + (rand() - 0.35) * 0.36,
+      ampX: 0.18 + rand() * 0.24,
+      ampY: 0.12 + rand() * 0.16,
+      phase: rand() * Math.PI * 2,
+      accent: rand() < 0.28
+    });
+  }
+
+  // 3D drifting sky clouds passing by left & right of the flight path
+  const SKY_CLOUDS_3D = [];
+  for (let z = 0.85; z < maxWorldZ; z += 0.85) {
+    const side = rand() > 0.5 ? 1 : -1;
+    SKY_CLOUDS_3D.push({
+      x: side * (1.25 + rand() * 2.1),
+      y: 0.08 + rand() * 0.46,
+      z: z + rand() * 0.4,
+      scale: 0.8 + rand() * 0.78,
+      driftSpeed: (rand() - 0.5) * 0.045
+    });
+  }
+
+  // Airspeed wind streamlines rushing past the glider (denser, cleaner streaks)
+  const WIND_STREAKS = Array.from({ length: 56 }, (_, idx) => ({
+    x: (rand() > 0.5 ? 1 : -1) * (0.24 + rand() * 1.65),
+    y: -0.28 + rand() * 0.78,
+    zOffset: (idx / 56) * 4.4,
+    len: 0.24 + rand() * 0.42,
+    alpha: 0.22 + rand() * 0.34,
+    crimson: idx % 9 === 0
+  }));
+
