@@ -1552,3 +1552,44 @@ const PROJECTS = [
     gliderYaw += (targetYaw - gliderYaw) * rotDamp;
     gliderPitch += (targetPitch - gliderPitch) * rotDamp;
   }
+
+  // =========================================================================
+  // Main 60fps Animation Loop (Experience Mode)
+  // =========================================================================
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+    lastFrameTime = now;
+
+    if (activeMode === 'experience') {
+      const lerpAlpha = prefersReducedMotion.matches ? 1 : 1 - Math.exp(-9.5 * dt);
+      cameraZ += (targetZ - cameraZ) * lerpAlpha;
+      if (Math.abs(targetZ - cameraZ) < 0.00025) cameraZ = targetZ;
+
+      // Gentle auto-snap if user paused scrolling right beside a cloud-banner stop
+      if (
+        lockedStopIndex === -1 &&
+        !isTouching &&
+        Math.abs(targetZ - cameraZ) < 0.008 &&
+        now - lastWheelTime > 260
+      ) {
+        for (let i = 0; i < stopTargetCamZs.length; i++) {
+          if (i !== lastClearedStopIndex && Math.abs(targetZ - stopTargetCamZs[i]) <= 0.18) {
+            targetZ = stopTargetCamZs[i];
+            lockedStopIndex = i;
+            lockTimestamp = now;
+            break;
+          }
+        }
+      }
+
+      const velocity = (cameraZ - lastCameraZ) / dt;
+      lastCameraZ = cameraZ;
+
+      updateGliderFlightDynamics(velocity, dt);
+      renderSkyCanvas(now / 1000);
+      updateCloudBanners();
+      updateStopPill();
+    }
+
+    requestAnimationFrame(tick);
+  }
