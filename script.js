@@ -1391,3 +1391,47 @@ const PROJECTS = [
       node.el.classList.toggle('is-active-stop', node.stopIdx !== -1 && lockedStopIndex === node.stopIdx);
     });
   }
+
+  // =========================================================================
+  // Stop-and-Scroll Helpers (Pause/Snap at Every Cloud-Banner)
+  // =========================================================================
+  function jumpToPosition(zPos, lockIdx) {
+    hasScrolledOnce = zPos > 0.01;
+    targetZ = clamp(zPos, 0, MAX_CAM_Z);
+    lockedStopIndex = lockIdx;
+    lockTimestamp = performance.now();
+    lastClearedStopIndex = -1;
+  }
+
+  function goToStop(index) {
+    if (index < 0) {
+      jumpToPosition(0, -1);
+      return;
+    }
+    if (index >= stopTargetCamZs.length) {
+      jumpToPosition(MAX_CAM_Z, -1);
+      return;
+    }
+    jumpToPosition(stopTargetCamZs[index], index);
+  }
+
+  function stepStop(dir) {
+    hasScrolledOnce = true;
+    if (dir > 0) {
+      for (let i = 0; i < stopTargetCamZs.length; i++) {
+        if (stopTargetCamZs[i] > targetZ + 0.06) {
+          goToStop(i);
+          return;
+        }
+      }
+      jumpToPosition(MAX_CAM_Z, -1);
+    } else {
+      for (let i = stopTargetCamZs.length - 1; i >= 0; i--) {
+        if (stopTargetCamZs[i] < targetZ - 0.06) {
+          goToStop(i);
+          return;
+        }
+      }
+      jumpToPosition(0, -1);
+    }
+  }
