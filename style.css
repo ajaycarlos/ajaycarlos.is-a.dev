@@ -644,3 +644,13 @@ body[data-mode="standard"] .site-header {
   box-shadow: 0 0 0 3px rgba(245, 245, 245, 0.24);
 }
 
+.stop-pill-text {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
