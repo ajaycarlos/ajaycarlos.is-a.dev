@@ -271,3 +271,33 @@ body[data-mode="standard"] .site-header {
   opacity: 1;
 }
 
+/* ==========================================================================
+   EXPERIENCE MODE: Sky Valley Canvas & Drifting Cloud-Banners
+   ========================================================================== */
+
+.experience-view {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  touch-action: none;
+  user-select: none;
+}
+
+.sky-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cloud-banners-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
