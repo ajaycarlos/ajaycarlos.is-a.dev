@@ -40,3 +40,65 @@ function addSeenFact(index) {
 }
 
 
+// ========================
+// 4️⃣ Live Clock (India Time)
+function startLiveClock() {
+    const digitBoxes = document.querySelectorAll('#live-clock .digit-box');
+
+    function updateDigit(digitBox, newValue) {
+        const currentTop = digitBox.querySelector('.digit-top');
+        const currentBottom = digitBox.querySelector('.digit-bottom');
+        const displayedValue = currentTop.textContent;
+
+        if (displayedValue === newValue) {
+            return;
+        }
+        
+        currentTop.textContent = displayedValue;
+        currentBottom.textContent = newValue;
+
+        digitBox.classList.add('drop');
+
+        setTimeout(() => {
+            currentTop.textContent = newValue;
+            digitBox.classList.remove('drop');
+            currentTop.style.transform = 'translateY(0)';
+            currentBottom.style.transform = 'translateY(100%)';
+        }, 400);
+    }
+
+    function updateClockDisplay() {
+        const now = new Date();
+        const istOffset = 5.5 * 60;
+        const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+        const istTime = new Date(utc + istOffset * 60000);
+        
+        const hours = String(istTime.getHours()).padStart(2, '0');
+        const minutes = String(istTime.getMinutes()).padStart(2, '0');
+        const seconds = String(istTime.getSeconds()).padStart(2, '0');
+
+        const timeString = `${hours}${minutes}${seconds}`;
+
+        for (let i = 0; i < 6; i++) {
+            updateDigit(digitBoxes[i], timeString[i]);
+        }
+    }
+    
+    const now = new Date();
+    const istOffset = 5.5 * 60;
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    const istTime = new Date(utc + istOffset * 60000);
+    const initialTime = [
+        ...String(istTime.getHours()).padStart(2, '0'),
+        ...String(istTime.getMinutes()).padStart(2, '0'),
+        ...String(istTime.getSeconds()).padStart(2, '0')
+    ];
+    
+    digitBoxes.forEach((digitBox, index) => {
+        digitBox.querySelector('.digit-top').textContent = initialTime[index];
+    });
+
+    setInterval(updateClockDisplay, 1000);
+}
+
+
