@@ -151,7 +151,7 @@ h3 {
 }
 
 .tag {
-    background: #4cd964; color: black; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; float: right;
+    background: #ffffff; color: #000000; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; float: right;
 }
 
 /* 4. Socials */
@@ -184,7 +184,7 @@ h3 {
 }
 
 .about strong { 
-    color: #FFBD44; /* macOS Minimize Yellow */
+    color: #ffffff;
     font-weight: 700;
 }
 
