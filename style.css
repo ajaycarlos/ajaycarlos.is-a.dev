@@ -301,3 +301,36 @@ body[data-mode="standard"] .site-header {
   z-index: 20;
 }
 
+/* Individual 3D-Projected Drifting Cloud-Banners */
+.cloud-banner-anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.cloud-banner-anchor.is-interactive {
+  pointer-events: auto;
+}
+
+.cloud-banner-float {
+  position: relative;
+  animation: cloud-hover 4.6s ease-in-out infinite;
+}
+
+@keyframes cloud-hover {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.cloud-banner {
+  position: relative;
+  width: 470px;
+  padding: 26px 32px 24px;
+  color: var(--ink);
+  text-align: left;
+  isolation: isolate;
+}
+
