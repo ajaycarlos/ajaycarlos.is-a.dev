@@ -1893,3 +1893,82 @@ const PROJECTS = [
   modalBackdrop?.addEventListener('click', closeProjectModal);
   modalClose?.addEventListener('click', closeProjectModal);
 
+  function advanceFlightWithStopGate(rawMove, dir) {
+    const prevTargetZ = targetZ;
+    const nextTargetZ = clamp(prevTargetZ + rawMove, 0, MAX_CAM_Z);
+
+    if (dir > 0) {
+      for (let i = 0; i < stopTargetCamZs.length; i++) {
+        const stopZ = stopTargetCamZs[i];
+        if (i === lastClearedStopIndex && Math.abs(prevTargetZ - stopZ) < 0.12) continue;
+        if (prevTargetZ < stopZ - 0.001 && nextTargetZ >= stopZ - 0.02) {
+          targetZ = stopZ;
+          return i;
+        }
+      }
+    } else if (dir < 0) {
+      for (let i = stopTargetCamZs.length - 1; i >= 0; i--) {
+        const stopZ = stopTargetCamZs[i];
+        if (i === lastClearedStopIndex && Math.abs(prevTargetZ - stopZ) < 0.12) continue;
+        if (prevTargetZ > stopZ + 0.001 && nextTargetZ <= stopZ + 0.02) {
+          targetZ = stopZ;
+          return i;
+        }
+      }
+    }
+
+    targetZ = nextTargetZ;
+    if (lastClearedStopIndex !== -1 && Math.abs(targetZ - stopTargetCamZs[lastClearedStopIndex]) > 0.24) {
+      lastClearedStopIndex = -1;
+    }
+    return -1;
+  }
+
+  // Stop-and-Scroll Wheel / Trackpad Scrolling along the flight path
+  if (experienceView) {
+    experienceView.addEventListener(
+      'wheel',
+      (e) => {
+        if (activeMode !== 'experience' || (modal && !modal.hidden)) return;
+        e.preventDefault();
+        hasScrolledOnce = true;
+
+        const now = performance.now();
+        const rawDelta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        const unitScale = e.deltaMode === 1 ? 26 : 1;
+        const delta = rawDelta * unitScale;
+        const absDelta = Math.abs(delta);
+        if (absDelta < 0.5) return;
+
+        const dir = delta > 0 ? 1 : -1;
+
+        // If paused at a cloud-banner stop, absorb continuous scroll/inertia until fresh input
+        if (lockedStopIndex !== -1) {
+          const idleGap = now - lastWheelTime > 220;
+          const reversedDir = dir !== lastWheelDir && now - lockTimestamp > 140;
+          const freshFlickSpike = now - lockTimestamp > 480 && absDelta > prevWheelAbs * 1.75 + 16;
+
+          if (!idleGap && !reversedDir && !freshFlickSpike) {
+            lastWheelTime = now;
+            prevWheelAbs = absDelta;
+            return;
+          }
+
+          lastClearedStopIndex = lockedStopIndex;
+          lockedStopIndex = -1;
+        }
+
+        lastWheelTime = now;
+        lastWheelDir = dir;
+        prevWheelAbs = absDelta;
+
+        const hitStop = advanceFlightWithStopGate(delta * 0.00215, dir);
+        if (hitStop !== -1) {
+          lockedStopIndex = hitStop;
+          lockTimestamp = now;
+          lastClearedStopIndex = -1;
+        }
+      },
+      { passive: false }
+    );
+
