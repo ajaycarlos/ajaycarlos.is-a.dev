@@ -287,3 +287,63 @@ async function shareFact() {
 }
 
 
+// ========================
+// 10️⃣ Start everything when DOM content loaded
+document.addEventListener("DOMContentLoaded", async () => {
+    // EDITED: Changed all instances of document.documentElement back to document.body
+    const body = document.body;
+
+    const themeSwitcher = document.getElementById('theme-switcher');
+    
+    // NOTE: The initial theme application is handled by a script in the <head> of the HTML file.
+    // This listener is only for toggling the theme on click.
+    const toggleTheme = () => {
+        body.classList.toggle('light-theme');
+        localStorage.setItem('carlosTheme', body.classList.contains('light-theme') ? 'light' : 'dark');
+    };
+
+    if(themeSwitcher) themeSwitcher.addEventListener('click', toggleTheme);
+    
+    const menuButton = document.getElementById('menu-button');
+    if(menuButton) menuButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      body.classList.toggle('sidebar-open');
+    });
+    
+    const closeButton = document.getElementById('sidebar-close-button');
+    if(closeButton) closeButton.addEventListener('click', () => {
+        body.classList.remove('sidebar-open');
+    });
+    
+    await loadKnowledgeBits(); 
+    showKnowledgeBit();
+    startLiveClock();
+    // INTRO VIDEO DISABLED: startAnimations(); // Original intro function is preserved above for future use.
+    
+    const knowledgeBox = document.getElementById("knowledge-box");
+    if(knowledgeBox) knowledgeBox.addEventListener("click", () => {
+        const explanationElement = document.getElementById("knowledge-explanation");
+        const askTrigger = document.getElementById('ask-carlos-trigger');
+
+        if (explanationElement.innerHTML !== '' && !isTyping) {
+            explanationElement.innerHTML = '';
+            askTrigger.style.opacity = '0';
+            askTrigger.style.visibility = 'hidden';
+        } 
+        else if (explanationElement.innerHTML === '' && !isTyping) {
+            typeWriter();
+        }
+    });
+
+    const refreshButton = document.getElementById("refresh-button");
+    if(refreshButton) refreshButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        showKnowledgeBit();
+    });
+    
+    const shareButton = document.getElementById("share-button");
+    if(shareButton) shareButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        shareFact();
+    });
+
