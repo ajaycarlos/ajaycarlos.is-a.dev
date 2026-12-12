@@ -102,3 +102,32 @@ function startLiveClock() {
 }
 
 
+// ========================
+// 5️⃣ Random Knowledge Bit
+function showKnowledgeBit() {
+    if (knowledgeBits.length === 0) return;
+    let seenFacts = getSeenFacts();
+    let availableIndices = knowledgeBits.map((_, i) => i).filter(i => !seenFacts.includes(i));
+    if (availableIndices.length === 0) {
+        localStorage.removeItem('carlosSeenFacts');
+        availableIndices = knowledgeBits.map((_, i) => i);
+    }
+    const randomAvailableIndex = Math.floor(Math.random() * availableIndices.length);
+    const newFactIndex = availableIndices[randomAvailableIndex];
+    currentFact = knowledgeBits[newFactIndex];
+
+    document.getElementById('ask-carlos-trigger').style.visibility = 'hidden';
+    document.getElementById('ask-carlos-trigger').style.opacity = '0';
+    document.body.classList.remove('ai-modal-open');
+
+    const factTextElement = document.getElementById("knowledge-bit-text");
+    const explanationElement = document.getElementById("knowledge-explanation");
+    explanationElement.innerHTML = '';
+    isTyping = false;
+    isAiResponding = false;
+    if (currentFact && currentFact.fact) {
+        factTextElement.innerText = currentFact.fact;
+        addSeenFact(newFactIndex);
+    }
+}
+
